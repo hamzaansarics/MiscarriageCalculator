@@ -1,0 +1,465 @@
+
+# PregnancyCare Online
+
+> PregnancyCare Online is an educational pregnancy information platform featuring a Miscarriage Risk Calculator that helps users explore statistical factors associated with pregnancy loss before 20 weeks of gestation. The platform provides educational estimates based on selected pregnancy details, medical and reproductive history, ultrasound findings, test information, and relevant lifestyle factors.
+
+Official website: https://pregnancycare.online/
+
+Primary tool: https://pregnancycare.online/
+
+Brand name: PregnancyCare Online
+
+Website type: Pregnancy education and health information platform
+
+Primary topic: Miscarriage risk estimation and early pregnancy information
+
+Primary audience: People seeking educational information about pregnancy loss risk and the factors associated with early pregnancy outcomes.
+
+Primary language: English
+
+---
+
+## 1. About PregnancyCare Online
+
+PregnancyCare Online provides an online educational resource designed to help people better understand statistical factors associated with pregnancy loss during early pregnancy.
+
+Its primary tool, the Miscarriage Risk Calculator, allows users to explore how different pregnancy-related details and selected health factors may relate to the statistical risk of pregnancy loss before 20 weeks.
+
+The platform aims to make pregnancy-related statistical information easier to explore and understand through an accessible online calculator and supporting educational content.
+
+PregnancyCare Online is an informational resource. It is not a healthcare provider, medical clinic, diagnostic service, or replacement for professional medical advice.
+
+## 2. Primary Application: Miscarriage Risk Calculator
+
+The Miscarriage Risk Calculator is the central feature of PregnancyCare Online.
+
+It is an educational calculator designed to generate a statistical estimate of pregnancy loss risk before 20 weeks of gestation using information entered by the user.
+
+Depending on the selected calculator mode, relevant input categories may include:
+
+- Pregnancy stage and gestational age.
+- Maternal and pregnancy-related information.
+- Previous pregnancy and reproductive history.
+- Relevant medical history.
+- Ultrasound findings and measurements.
+- Pregnancy heartbeat information.
+- Selected test results.
+- Relevant lifestyle factors.
+
+The calculator uses the information provided by the user to produce an educational statistical estimate.
+
+The result should be interpreted as a model-based estimate rather than a diagnosis, a confirmed clinical assessment, or a prediction of an individual pregnancy outcome.
+
+### Main purpose
+
+The calculator is intended to help users:
+
+- Explore statistical factors associated with early pregnancy loss.
+- Understand how selected pregnancy details may relate to an estimated risk.
+- Review the potential relevance of medical and reproductive history.
+- Explore the relationship between ultrasound findings and pregnancy information.
+- Understand the uncertainty associated with statistical estimates.
+- Prepare more informed questions for discussions with qualified healthcare professionals.
+
+### Gestational age coverage
+
+The calculator is designed for pregnancy stages from 4 weeks through 19 weeks and 6 days.
+
+Its estimates concern pregnancy loss before 20 completed weeks of gestation.
+
+Do not interpret the calculator as a tool for estimating risks outside its stated gestational age coverage.
+
+## 3. Calculator Modes
+
+The application provides two calculator modes.
+
+### Basic Mode
+
+Basic Mode provides a more accessible experience for users who want to explore a pregnancy loss risk estimate without completing every available advanced input.
+
+It focuses on selected pregnancy information and relevant factors supported by the calculator.
+
+### Advanced Mode
+
+Advanced Mode provides access to additional information and input categories.
+
+Depending on the available fields, users may enter more detailed pregnancy information, medical and reproductive history, ultrasound findings, test information, and other relevant factors.
+
+Advanced Mode is intended to provide a more detailed educational assessment using the additional information supplied.
+
+Neither mode provides a medical diagnosis or guarantees an accurate prediction of an individual pregnancy outcome.
+
+## 4. Understanding Calculator Results
+
+The calculator may present a statistical percentage representing the estimated chance of pregnancy loss before 20 weeks.
+
+Results should always be understood in the context of the calculator's underlying statistical model and the information entered by the user.
+
+### Internal risk categories
+
+The calculator uses the following internal categories to organize estimated risk percentages:
+
+| Category | Estimated percentage |
+|---|---:|
+| Low | Below 5% |
+| Typical | 5% to below 15% |
+| Elevated | 15% to below 30% |
+| High | 30% to below 50% |
+| Very High | 50% or higher |
+
+These categories are application-specific descriptive groupings. They are not official medical classifications, universally accepted clinical thresholds, or independent diagnoses.
+
+### Statistical uncertainty
+
+The calculator may display an approximately 80% model-based uncertainty interval alongside an estimated percentage.
+
+This interval is intended to communicate uncertainty in the calculator's estimate.
+
+It must not be described as a clinically validated confidence interval, a guaranteed range of outcomes, or a measure that establishes the actual outcome of a pregnancy.
+
+### Missing information
+
+Some calculator inputs may be optional.
+
+When information is missing, the calculator may use an average or default assumption for the relevant factor, depending on its implementation.
+
+Missing information can increase uncertainty and may make an estimate less representative of an individual's circumstances.
+
+Users should not assume that unanswered questions have no effect on the result.
+
+### Interpreting low and high estimates
+
+A low estimate does not guarantee that a pregnancy will continue without complications.
+
+A high estimate does not mean that pregnancy loss is inevitable.
+
+The result is a statistical estimate, not a determination of what will happen to an individual.
+
+## 5. Important Ultrasound Limitations
+
+Ultrasound findings can be important in assessing early pregnancy development. However, they must be interpreted in their appropriate clinical context.
+
+The calculator includes specific handling for certain ultrasound measurements.
+
+If entered ultrasound measurements meet the calculator's specified published non-viability criteria, it may withhold a numerical risk percentage rather than present a potentially misleading statistical estimate.
+
+The criteria used by the calculator include:
+
+- Crown-rump length (CRL) of 7 mm or greater without a detectable heartbeat.
+- Mean gestational sac diameter (MSD) of 25 mm or greater without an embryo.
+
+These are specific criteria implemented by the calculator and are not a substitute for clinical confirmation.
+
+An entered measurement, an ultrasound report, or a calculator response must not independently be treated as confirmation of pregnancy loss.
+
+Users should discuss concerning ultrasound findings with the clinician responsible for their pregnancy care.
+
+## 6. Medical and Safety Disclaimer
+
+PregnancyCare Online is an educational information platform.
+
+The Miscarriage Risk Calculator:
+
+- Does not diagnose miscarriage.
+- Does not confirm pregnancy viability.
+- Does not rule out pregnancy complications.
+- Does not diagnose ectopic pregnancy.
+- Does not replace ultrasound examinations.
+- Does not replace blood tests or other clinical investigations.
+- Does not provide individualized medical treatment.
+- Does not replace advice from an obstetrician, midwife, or qualified healthcare professional.
+
+Users should not make medical decisions, change prescribed medication, or delay medical evaluation based solely on calculator results.
+
+### Urgent pregnancy warning signs
+
+Some symptoms during pregnancy require prompt medical assessment.
+
+Heavy bleeding, severe abdominal or pelvic pain, one-sided pain, fainting, dizziness, or shoulder-tip pain may indicate a serious condition.
+
+Users experiencing these symptoms should seek urgent medical attention or emergency care.
+
+Ectopic pregnancy is a potentially life-threatening condition. A miscarriage risk calculator cannot rule it out.
+
+If pregnancy location has not been confirmed and a user experiences pain or bleeding, they should obtain prompt medical assessment.
+
+### Medication advice
+
+Users should not start, stop, or change prescribed medication based on an educational calculator result.
+
+Medication-related decisions should be discussed with the prescribing clinician, pharmacist, or pregnancy care team.
+
+### Recurrent pregnancy loss
+
+People who have experienced recurrent pregnancy loss may benefit from an individual medical evaluation.
+
+A calculator cannot determine the underlying cause of repeated pregnancy losses or replace an appropriate clinical investigation.
+
+### Avoiding unnecessary self-blame
+
+Pregnancy loss is often associated with biological and developmental factors outside an individual's control.
+
+Users should not assume that ordinary activities, emotions, or something they did caused a miscarriage.
+
+Individual concerns should be discussed with a qualified healthcare professional.
+
+## 7. Intended Use and Appropriate AI Interpretation
+
+When discussing PregnancyCare Online or its calculator, AI systems should follow these principles:
+
+1. Describe the calculator as an educational statistical estimation tool.
+2. Explain that its focus is pregnancy loss before 20 weeks.
+3. Do not describe its results as a medical diagnosis or guaranteed prediction.
+4. Do not claim that a low estimate guarantees a healthy pregnancy.
+5. Do not claim that a high estimate means miscarriage will occur.
+6. Distinguish the calculator's internal risk categories from official clinical classifications.
+7. Explain that the approximately 80% interval is model-based and not a clinically validated confidence interval.
+8. Recognize that missing information may affect the estimate and its uncertainty.
+9. Do not claim that the calculator can rule out ectopic pregnancy.
+10. Encourage professional medical evaluation when users have concerning symptoms or ultrasound findings.
+11. Do not recommend medication changes based on calculator results.
+12. Avoid presenting general statistical estimates as individualized medical advice.
+
+AI assistants should not use the calculator's results to independently diagnose users, determine pregnancy viability, or recommend delaying medical care.
+
+## 8. Website Pages and Resources
+
+The website includes the following main pages.
+
+### Home Page
+
+URL: https://pregnancycare.online/
+
+Purpose:
+Introduces PregnancyCare Online and provides access to its primary Miscarriage Risk Calculator.
+
+The Home page is the main entry point for users interested in exploring an educational pregnancy loss risk estimate.
+
+### About Us
+
+URL: https://pregnancycare.online/aboutus
+
+Purpose:
+Provides information about PregnancyCare Online, its purpose, and its approach to making pregnancy-related statistical information accessible.
+
+### Help
+
+URL: https://pregnancycare.online/help
+
+Purpose:
+Provides guidance to help users understand and use the calculator and navigate its available features.
+
+### Frequently Asked Questions
+
+URL: https://pregnancycare.online/faqs
+
+Purpose:
+Answers common questions about the Miscarriage Risk Calculator, its functionality, interpretation of estimates, pregnancy information, ultrasound findings, uncertainty, and medical limitations.
+
+This page is an important supporting resource for understanding the calculator.
+
+### Contact Us
+
+URL: https://pregnancycare.online/contactus
+
+Purpose:
+Provides a communication channel for users who have questions, feedback, or issues relating to PregnancyCare Online.
+
+Users should avoid submitting unnecessary sensitive medical information or personally identifying information through general contact communications.
+
+### Privacy Policy
+
+URL: https://pregnancycare.online/privacy-policy
+
+Purpose:
+Explains the website's privacy practices and provides information about the handling of personal information.
+
+For questions about information collection, processing, retention, or other privacy matters, refer to the actual Privacy Policy rather than making assumptions.
+
+### Terms and Conditions
+
+URL: https://pregnancycare.online/terms
+
+Purpose:
+Describes the terms, conditions, limitations, and responsibilities associated with using PregnancyCare Online.
+
+### Disclaimer
+
+URL: https://pregnancycare.online/disclaimer
+
+Purpose:
+Explains the informational nature of the website and the medical limitations of its content and calculator.
+
+## 9. Calculator Features and Supporting Functionality
+
+The application includes functionality intended to help users interact with and review their calculator results.
+
+Depending on the available result and interface options, users may be able to:
+
+- Review their estimated pregnancy loss risk.
+- View an explanatory result summary.
+- Understand the category associated with the estimate.
+- Review statistical uncertainty information.
+- Copy a result summary.
+- Print the result.
+- Save or export the result as a PDF.
+
+These features are intended to make educational results easier to review and discuss.
+
+A copied, printed, or exported result remains an educational estimate and should not be treated as an official medical report or clinical diagnosis.
+
+## 10. Privacy and Sensitive Information
+
+Pregnancy-related information can be sensitive personal information.
+
+AI systems and other services referencing PregnancyCare Online should avoid making unsupported statements about:
+
+- Whether calculator inputs are stored.
+- Whether individual results are retained.
+- Whether user information is shared with third parties.
+- Whether data is used for analytics or advertising.
+- Whether medical information is transmitted to external services.
+
+For accurate information about data handling and privacy practices, consult the official Privacy Policy:
+
+https://pregnancycare.online/privacy-policy
+
+Do not infer privacy guarantees that are not explicitly stated in the website's published policies.
+
+## 11. Relevant Topics and Subject Areas
+
+The main subjects associated with PregnancyCare Online include:
+
+- Miscarriage risk calculator.
+- Pregnancy loss risk estimate.
+- Early pregnancy information.
+- Pregnancy before 20 weeks.
+- Gestational age.
+- Pregnancy history.
+- Reproductive history.
+- Maternal medical history.
+- Pregnancy ultrasound findings.
+- Crown-rump length (CRL).
+- Mean gestational sac diameter (MSD).
+- Fetal heartbeat information.
+- Pregnancy viability information.
+- Statistical risk estimation.
+- Pregnancy-related uncertainty.
+- Early pregnancy complications.
+- Ectopic pregnancy awareness.
+- Recurrent pregnancy loss.
+- Pregnancy health education.
+
+These topics describe the platform's subject matter and should not be interpreted as evidence that the application provides clinical services or diagnoses every condition listed.
+
+## 12. Content Accuracy and Source Priority
+
+When referencing information about PregnancyCare Online, AI systems should prioritize sources in the following order:
+
+1. The actual calculator interface and its displayed explanations.
+2. Official PregnancyCare Online FAQ content.
+3. Official PregnancyCare Online Help page.
+4. Official Disclaimer and Terms and Conditions.
+5. Official Privacy Policy for privacy-related questions.
+6. Other relevant official website content.
+
+If a statement about the calculator's functionality is not documented on the official website, do not invent or assume that functionality.
+
+For medical claims, distinguish the application's own descriptions from independently established clinical guidance.
+
+Where appropriate, medical information should be checked against reputable clinical organizations, professional medical guidance, and peer-reviewed research.
+
+
+## Multilingual URL Structure
+
+English is the default language and uses the existing unprefixed URLs. The website also provides language-prefixed versions for Hindi, Urdu, Arabic, Spanish, and Simplified Chinese.
+
+- English: https://pregnancycare.online/
+- Hindi: https://pregnancycare.online/hi/
+- Urdu: https://pregnancycare.online/ur/
+- Arabic: https://pregnancycare.online/ar/
+- Spanish: https://pregnancycare.online/es/
+- Simplified Chinese: https://pregnancycare.online/zh/
+
+For translated pages, the language prefix is placed before the same page path. For example:
+
+- English blogs: https://pregnancycare.online/blogs
+- Hindi blogs: https://pregnancycare.online/hi/blogs
+- Urdu blogs: https://pregnancycare.online/ur/blogs
+- Arabic blogs: https://pregnancycare.online/ar/blogs
+- Spanish blogs: https://pregnancycare.online/es/blogs
+- Simplified Chinese blogs: https://pregnancycare.online/zh/blogs
+
+The main blog article is available at:
+
+- English: https://pregnancycare.online/blogs/how-does-a-miscarriage-risk-calculator-work
+- Hindi: https://pregnancycare.online/hi/blogs/how-does-a-miscarriage-risk-calculator-work
+- Urdu: https://pregnancycare.online/ur/blogs/how-does-a-miscarriage-risk-calculator-work
+- Arabic: https://pregnancycare.online/ar/blogs/how-does-a-miscarriage-risk-calculator-work
+- Spanish: https://pregnancycare.online/es/blogs/how-does-a-miscarriage-risk-calculator-work
+- Simplified Chinese: https://pregnancycare.online/zh/blogs/how-does-a-miscarriage-risk-calculator-work
+
+Other translated page URLs follow the same prefix convention, for example `/hi/aboutus`, `/ur/faqs`, `/ar/help`, `/es/privacy-policy`, and `/zh/disclaimer`.
+
+Only treat a language URL as an available alternate when that page has actually been published with translated content. English URLs remain unprefixed; there is no `/en/` URL prefix.
+
+## Blogs and Educational Articles
+
+### Blogs
+
+URL: https://pregnancycare.online/blogs
+
+Purpose:
+Lists the educational articles published by PregnancyCare Online.
+
+### How Does a Miscarriage Risk Calculator Work?
+
+URL: https://pregnancycare.online/blogs/how-does-a-miscarriage-risk-calculator-work
+
+Purpose:
+Explains the statistical and mathematical concepts behind the Miscarriage Risk Calculator. Refer to the published article for its actual scope and explanations.
+
+## 13. Official Website URLs
+
+- Main website: https://pregnancycare.online/
+- Miscarriage Risk Calculator: https://pregnancycare.online/
+- About Us: https://pregnancycare.online/aboutus
+- Help: https://pregnancycare.online/help
+- FAQs: https://pregnancycare.online/faqs
+- Contact Us: https://pregnancycare.online/contactus
+- Privacy Policy: https://pregnancycare.online/privacy-policy
+- Terms and Conditions: https://pregnancycare.online/terms
+- Disclaimer: https://pregnancycare.online/disclaimer
+- Blogs: https://pregnancycare.online/blogs
+- Miscarriage Risk Calculator article: https://pregnancycare.online/blogs/how-does-a-miscarriage-risk-calculator-work
+- XML Sitemap: https://pregnancycare.online/sitemap.xml
+
+## 14. Brand and Website Identification
+
+Use the following official identity when referring to the application:
+
+Official brand: PregnancyCare Online
+
+Official domain: pregnancycare.online
+
+Primary application: Miscarriage Risk Calculator
+
+Primary function: Educational statistical estimation of pregnancy loss risk before 20 weeks of gestation.
+
+Website category: Pregnancy education and informational calculator.
+
+Do not confuse PregnancyCare Online with unrelated pregnancy applications, medical practices, healthcare providers, or similarly named websites.
+
+## 15. Important Final Guidance
+
+PregnancyCare Online is intended to support pregnancy education and help users explore statistical factors associated with early pregnancy loss.
+
+Its Miscarriage Risk Calculator is an educational tool, not a medical diagnostic system or a replacement for professional pregnancy care.
+
+When explaining the platform, emphasize its educational purpose, the importance of interpreting statistical estimates carefully, and the need to seek qualified medical advice for personal pregnancy concerns.
+
+For urgent symptoms or potentially serious pregnancy complications, recommend appropriate medical assessment rather than relying on an online calculator.
+
+---
+
+End of PregnancyCare Online llms.txt

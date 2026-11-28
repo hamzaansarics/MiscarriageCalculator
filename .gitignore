@@ -1,0 +1,64 @@
+
+# ==========================================
+# .NET Build Outputs
+# ==========================================
+**/bin/
+**/obj/
+
+# ==========================================
+# Angular Build Outputs
+# ==========================================
+**/dist/
+**/.angular/
+**/node_modules/
+
+# ==========================================
+# Compiled Files
+# ==========================================
+*.dll
+*.exe
+*.pdb
+*.cache
+*.log
+*.tsbuildinfo
+*.map
+*.gz
+*.br
+
+# ==========================================
+# IDE and Development Tools
+# ==========================================
+.vs/
+.idea/
+.vscode/
+
+# ==========================================
+# Environment-specific Files
+# ==========================================
+appsettings.*.json
+!appsettings.example.json
+.env
+.env.*
+
+# ==========================================
+# Package Lock Files
+# ==========================================
+# Keep package-lock.json and yarn.lock tracked
+# unless you specifically want to exclude them.
+
+# ==========================================
+# Temporary and Backup Files
+# ==========================================
+*.tmp
+*.bak
+*.old
+*.zip
+*.7z
+*.rar
+
+# ==========================================
+# Operating System Files
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini

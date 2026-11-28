@@ -1,0 +1,460 @@
+<section id="calc-top" class="calc">
+  @if (result(); as r) {
+    <app-results [result]="r" (edit)="editAnswers()" (restart)="startOver()" (switchAdvanced)="setMode('advanced'); editAnswers()" />
+  } @else {
+    <div class="card">
+      <header class="card-head">
+        <h1>{{ 'HOME.TITLE' | translate }}</h1>
+        <p class="muted">{{ 'HOME.INTRO' | translate }}</p>
+        <app-option-group class="mode-toggle" label="HOME.CALCULATOR_MODE" [options]="modeOpts" [ngModel]="mode()" (ngModelChange)="setMode($event)" [ngModelOptions]="{standalone: true}" />
+      </header>
+
+      @if (mode() === 'advanced') {
+        <nav class="stepper" [attr.aria-label]="'HOME.PROGRESS' | translate">
+          @for (s of steps; track s.n) {
+            <button type="button" class="step-dot" [class.done]="s.n < step()" [class.current]="s.n === step()"
+                    [attr.aria-current]="s.n === step() ? 'step' : null" [disabled]="s.n > step()" (click)="goTo(s.n)">
+              <span class="num">{{ s.n }}</span><span class="t">{{ s.title | translate }}</span>
+            </button>
+          }
+        </nav>
+        <p class="step-count">{{ 'HOME.STEP' | translate }} {{ step() }} {{ 'HOME.OF' | translate }} 6</p>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="next()" novalidate>
+        <div class="section-title">
+          <h3>@if (mode() === 'advanced') { {{ 'HOME.SECTION' | translate }} {{ step() }}: {{ currentStep().title | translate }} } @else { {{ 'HOME.PREGNANCY_DETAILS' | translate }} }</h3>
+          <p class="muted">@if (mode() === 'advanced') { {{ currentStep().sub | translate }} } @else { {{ 'HOME.BASIC_FACTORS_HINT' | translate }} }</p>
+        </div>
+
+        @if (step() === 1) {
+          <app-field label="HOME.FIELDS.GESTATION" hint="HOME.FIELDS.GESTATION_HINT" [error]="err('weeks') || err('days')">
+            <div class="row">
+              <div class="num-input"><input id="weeks" type="number" inputmode="numeric" min="4" max="19" formControlName="weeks" [attr.aria-label]="'HOME.FIELDS.WEEKS' | translate" placeholder="0"><span>{{ 'HOME.FIELDS.WEEKS' | translate }}</span></div>
+              <div class="num-input"><input id="days" type="number" inputmode="numeric" min="0" max="6" formControlName="days" [attr.aria-label]="'HOME.FIELDS.DAYS' | translate" placeholder="0"><span>{{ 'HOME.FIELDS.DAYS' | translate }}</span></div>
+            </div>
+          </app-field>
+
+          @if (mode() === 'advanced') {
+            <app-field label="HOME.FIELDS.PREGNANCY_DATING" hint="HOME.FIELDS.PREGNANCY_DATING_HINT">
+              <app-option-group formControlName="dating" label="HOME.FIELDS.DATING_METHOD" [options]="datingOpts" />
+            </app-field>
+          }
+
+          <app-field label="HOME.FIELDS.HEARTBEAT_QUESTION" hint="HOME.FIELDS.HEARTBEAT_HINT">
+            <app-option-group formControlName="heartbeat" label="HOME.FIELDS.HEARTBEAT" [options]="heartbeatOpts" />
+          </app-field>
+
+          <app-field label="HOME.FIELDS.AGE" [error]="err('age')" for="age">
+            <div class="num-input w-sm"><input id="age" type="number" inputmode="numeric" min="15" max="55" formControlName="age" placeholder="{{ 'HOME.FIELDS.AGE_PLACEHOLDER' | translate }}"><span>{{ 'HOME.FIELDS.YEARS' | translate }}</span></div>
+          </app-field>
+
+          <app-field label="HOME.FIELDS.BLEEDING_QUESTION">
+            <app-option-group formControlName="bleeding" label="HOME.FIELDS.BLEEDING" [options]="bleedingOpts" />
+            @if (form.controls.bleeding.value === 'heavy' || form.controls.bleeding.value === 'moderate') {
+              <p class="callout warn">{{ 'HOME.FIELDS.BLEEDING_WARNING' | translate }}</p>
+            }
+          </app-field>
+
+          @if (mode() === 'advanced') {
+            <app-field label="HOME.FIELDS.PAIN_QUESTION">
+              <app-option-group formControlName="pain" label="HOME.FIELDS.PAIN" [options]="painOpts" />
+              @if (form.controls.pain.value === 'severe') {
+                <p class="callout danger">{{ 'HOME.FIELDS.SEVERE_PAIN_WARNING' | translate }}</p>
+              }
+            </app-field>
+          }
+
+          <app-field label="HOME.FIELDS.CONCEPTION_TYPE">
+            <app-option-group formControlName="conception" label="HOME.FIELDS.CONCEPTION_TYPE" [options]="conceptionOpts" [stack]="true" />
+          </app-field>
+
+          @if (form.controls.conception.value === 'donor_egg') {
+            <app-field label="HOME.FIELDS.DONOR_AGE" [error]="err('donorAge')" for="donorAge">
+              <div class="num-input w-sm"><input id="donorAge" type="number" inputmode="numeric" min="18" max="50" formControlName="donorAge"><span>{{ 'HOME.FIELDS.YEARS' | translate }}</span></div>
+            </app-field>
+          }
+
+          @if (mode() === 'advanced') {
+            <app-field label="HOME.FIELDS.NUMBER_OF_BABIES_SCAN">
+              <app-option-group formControlName="fetuses" label="HOME.FIELDS.NUMBER_OF_BABIES" [options]="fetusOpts" />
+            </app-field>
+          }
+
+          @if (mode() === 'basic') {
+            <app-field label="HOME.FIELDS.PREVIOUS_MISCARRIAGES">
+              <app-option-group formControlName="priorMiscarriages" label="HOME.FIELDS.PREVIOUS_MISCARRIAGES" [options]="missOpts" />
+            </app-field>
+          }
+        }
+
+        @if (mode() === 'advanced') {
+          @if (step() === 2) {
+            <app-field label="HOME.FIELDS.PREVIOUS_MISCARRIAGES_QUESTION" hint="HOME.FIELDS.PREVIOUS_MISCARRIAGES_HINT">
+              <app-option-group formControlName="priorMiscarriages" label="HOME.FIELDS.PREVIOUS_MISCARRIAGES" [options]="missOpts" />
+            </app-field>
+            <app-field label="HOME.FIELDS.PREVIOUS_LIVE_BIRTHS">
+              <app-option-group formControlName="priorLiveBirths" label="HOME.FIELDS.PREVIOUS_LIVE_BIRTHS" [options]="liveOpts" />
+            </app-field>
+            <app-field label="HOME.FIELDS.OTHER_HISTORY">
+              <label class="check"><input type="checkbox" formControlName="priorStillbirth"><span>{{ 'HOME.FIELDS.PREVIOUS_STILLBIRTH' | translate }}</span></label>
+              <label class="check"><input type="checkbox" formControlName="shortInterval"><span>{{ 'HOME.FIELDS.SHORT_INTERVAL' | translate }}</span></label>
+            </app-field>
+          }
+
+          @if (step() === 3) {
+            <app-field label="HOME.FIELDS.PARTNER_AGE" hint="HOME.FIELDS.OPTIONAL_LEAVE_EMPTY" [error]="err('partnerAge')" for="partnerAge">
+              <div class="num-input w-sm"><input id="partnerAge" type="number" inputmode="numeric" formControlName="partnerAge"><span>{{ 'HOME.FIELDS.YEARS' | translate }}</span></div>
+            </app-field>
+            <app-field label="HOME.FIELDS.SPERM_DFI" hint="HOME.FIELDS.ONLY_IF_TEST">
+              <app-option-group formControlName="spermDfi" label="HOME.FIELDS.SPERM_DNA_FRAGMENTATION" [options]="dfiOpts" />
+            </app-field>
+            <app-field label="HOME.FIELDS.GENETICS_LIFESTYLE">
+              <label class="check"><input type="checkbox" formControlName="chromosomalRearrangement"><span>{{ 'HOME.FIELDS.CHROMOSOMAL_REARRANGEMENT' | translate }}</span></label>
+              <label class="check"><input type="checkbox" formControlName="partnerSmoking"><span>{{ 'HOME.FIELDS.PARTNER_SMOKES' | translate }}</span></label>
+            </app-field>
+          }
+
+          @if (step() === 4) {
+            <app-field label="HOME.FIELDS.THYROID"><app-option-group formControlName="thyroid" label="HOME.FIELDS.THYROID" [options]="thyroidOpts" [stack]="true" /></app-field>
+            <app-field label="HOME.FIELDS.PRE_EXISTING_DIABETES"><app-option-group formControlName="diabetes" label="HOME.FIELDS.DIABETES" [options]="diabetesOpts" /></app-field>
+            <app-field label="HOME.FIELDS.APS"><app-option-group formControlName="aps" label="HOME.FIELDS.APS_LABEL" [options]="apsOpts" /></app-field>
+            <app-field label="HOME.FIELDS.UTERUS"><app-option-group formControlName="uterine" label="HOME.FIELDS.UTERINE_CONDITION" [options]="uterineOpts" [stack]="true" /></app-field>
+            <app-field label="HOME.FIELDS.OTHER_MEDICAL_CONDITIONS">
+              @for (c of conditions; track c.key) {
+                <label class="check"><input type="checkbox" [formControlName]="c.key"><span>{{ c.label | translate }}</span></label>
+              }
+            </app-field>
+            <app-field label="HOME.FIELDS.INFECTIONS">
+              @for (c of infections; track c.key) {
+                <label class="check"><input type="checkbox" [formControlName]="c.key"><span>{{ c.label | translate }}</span></label>
+              }
+            </app-field>
+          }
+
+          @if (step() === 5) {
+            <app-field label="HOME.FIELDS.PREGNANCY_INSIDE_UTERUS">
+              <app-option-group formControlName="location" label="HOME.FIELDS.PREGNANCY_LOCATION" [options]="locationOpts" />
+            </app-field>
+            <app-field label="HOME.FIELDS.EMBRYO_ON_SCAN" hint="HOME.FIELDS.EMBRYO_HINT">
+              <app-option-group formControlName="embryo" label="HOME.FIELDS.EMBRYO" [options]="embryoOpts" />
+            </app-field>
+            <div class="grid-3">
+              <app-field label="HOME.FIELDS.EMBRYONIC_HEART_RATE" hint="HOME.FIELDS.HEARTBEAT_SEEN_HINT" [error]="err('hr')" for="hr">
+                <div class="num-input"><input id="hr" type="number" formControlName="hr"><span>bpm</span></div>
+              </app-field>
+              <app-field label="HOME.FIELDS.CRL" hint="HOME.FIELDS.LEAVE_EMPTY_NOT_MEASURED" [error]="err('crl')" for="crl">
+                <div class="num-input"><input id="crl" type="number" step="0.1" formControlName="crl"><span>mm</span></div>
+              </app-field>
+              <app-field label="HOME.FIELDS.MSD" hint="HOME.FIELDS.LEAVE_EMPTY_NOT_MEASURED" [error]="err('msd')" for="msd">
+                <div class="num-input"><input id="msd" type="number" step="0.1" formControlName="msd"><span>mm</span></div>
+              </app-field>
+            </div>
+            <app-field label="HOME.FIELDS.YOLK_SAC"><app-option-group formControlName="yolkSac" label="HOME.FIELDS.YOLK_SAC" [options]="yolkOpts" /></app-field>
+            <app-field label="HOME.FIELDS.HAEMATOMA"><app-option-group formControlName="hematoma" label="HOME.FIELDS.SUBCHORIONIC_HAEMATOMA" [options]="hematomaOpts" /></app-field>
+
+            <fieldset class="group">
+              <legend>{{ 'HOME.FIELDS.HCG_TREND' | translate }}</legend>
+              <p class="f-hint">{{ 'HOME.FIELDS.HCG_HINT' | translate }}</p>
+              <div class="grid-3">
+                <app-field label="HOME.FIELDS.FIRST_HCG" [error]="err('hcg1')" for="hcg1"><div class="num-input"><input id="hcg1" type="number" formControlName="hcg1"><span>mIU/mL</span></div></app-field>
+                <app-field label="HOME.FIELDS.SECOND_HCG" for="hcg2"><div class="num-input"><input id="hcg2" type="number" formControlName="hcg2"><span>mIU/mL</span></div></app-field>
+                <app-field label="HOME.FIELDS.HOURS_BETWEEN" [error]="err('hcgHours')" for="hcgHours"><div class="num-input"><input id="hcgHours" type="number" formControlName="hcgHours"><span>{{ 'HOME.FIELDS.HOURS' | translate }}</span></div></app-field>
+              </div>
+              @if (hcgEval(); as h) {
+                <p class="callout" [class.warn]="h.status === 'slow'" [class.danger]="h.status === 'plateau' || h.status === 'falling'" [class.ok]="h.status === 'adequate'">{{ h.message | translate:h.params }}</p>
+              }
+            </fieldset>
+
+            <app-field label="HOME.FIELDS.PROGESTERONE" hint="HOME.FIELDS.PROGESTERONE_HINT" [error]="err('progesterone')" for="progesterone">
+              <div class="num-input w-sm"><input id="progesterone" type="number" step="0.1" formControlName="progesterone"><span>ng/mL</span></div>
+            </app-field>
+            <app-field label="HOME.FIELDS.PREGNANCY_SYMPTOMS">
+              <app-option-group formControlName="nausea" label="HOME.FIELDS.NAUSEA" [options]="nauseaOpts" />
+            </app-field>
+          }
+
+          @if (step() === 6) {
+            <div class="grid-2">
+              <app-field label="HOME.FIELDS.HEIGHT" [error]="err('height')">
+                <app-option-group label="HOME.FIELDS.HEIGHT_UNIT" class="unit" [options]="heightUnitOpts" [ngModel]="heightUnit()" (ngModelChange)="setHeightUnit($event)" [ngModelOptions]="{standalone: true}" />
+                @if (heightUnit() === 'cm') {
+                  <div class="num-input"><input type="number" formControlName="heightCm" [attr.aria-label]="'HOME.FIELDS.HEIGHT_CM' | translate"><span>{{ 'HOME.OPTIONS.CM' | translate }}</span></div>
+                } @else {
+                  <div class="row">
+                    <div class="num-input"><input type="number" formControlName="heightFt" [attr.aria-label]="'HOME.FIELDS.FEET' | translate"><span>ft</span></div>
+                    <div class="num-input"><input type="number" formControlName="heightIn" [attr.aria-label]="'HOME.FIELDS.INCHES' | translate"><span>in</span></div>
+                  </div>
+                }
+              </app-field>
+              <app-field label="HOME.FIELDS.WEIGHT" [error]="err('weight')">
+                <app-option-group label="HOME.FIELDS.WEIGHT_UNIT" class="unit" [options]="weightUnitOpts" [ngModel]="weightUnit()" (ngModelChange)="setWeightUnit($event)" [ngModelOptions]="{standalone: true}" />
+                <div class="num-input"><input type="number" formControlName="weight" [attr.aria-label]="'HOME.FIELDS.WEIGHT' | translate"><span>{{ weightUnit() }}</span></div>
+              </app-field>
+            </div>
+            @if (bmi() !== null) {
+              <p class="callout">{{ 'HOME.BMI_LABEL' | translate:{ value: bmi()!.toFixed(1) } }} ({{ bmiCategoryKey() | translate }})</p>
+            }
+            <app-field label="HOME.FIELDS.SMOKING"><app-option-group formControlName="smoking" label="HOME.FIELDS.SMOKING" [options]="smokingOpts" /></app-field>
+            <app-field label="HOME.FIELDS.ALCOHOL"><app-option-group formControlName="alcohol" label="HOME.FIELDS.ALCOHOL" [options]="alcoholOpts" /></app-field>
+            <app-field label="HOME.FIELDS.CAFFEINE_PER_DAY" hint="HOME.FIELDS.CAFFEINE_HINT"><app-option-group formControlName="caffeine" label="HOME.FIELDS.CAFFEINE_PER_DAY" [options]="caffeineOpts" /></app-field>
+            <label class="check"><input type="checkbox" formControlName="drugs"><span>{{ 'HOME.FIELDS.RECREATIONAL_DRUGS' | translate }}</span></label>
+          }
+        }
+
+        @if (attempted() && stepIssuesCount() > 0) {
+          <p class="callout danger" role="alert">{{ 'HOME.ACTIONS.FIX_QUESTIONS' | translate:{ count: stepIssuesCount() > 1 ? 's' : '' } }}</p>
+        }
+
+        <div class="actions">
+          @if (step() > 1) { <button type="button" class="btn ghost" (click)="back()">{{ 'HOME.ACTIONS.BACK' | translate }}</button> }
+          <button type="submit" class="btn primary">
+            @if (step() < lastStep()) { {{ 'HOME.ACTIONS.CONTINUE_TO' | translate }} {{ nextTitle() | translate }} } @else { {{ 'HOME.ACTIONS.CALCULATE' | translate }} }
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <p class="disclaimer"><strong>{{ 'HOME.ACTIONS.DISCLAIMER_LABEL' | translate }}</strong> {{ 'HOME.ACTIONS.DISCLAIMER' | translate }}</p>
+  }
+</section>
+
+
+
+
+
+<section class="card method">
+  <h2>{{ 'HOME.CONTENT.UNDERSTANDING_TITLE' | translate }}</h2>
+  <p>{{ 'HOME.CONTENT.UNDERSTANDING_P1' | translate }}</p>
+  <p class="muted">{{ 'HOME.CONTENT.UNDERSTANDING_P2' | translate }}</p>
+  <div class="example-content">
+    <p [innerHTML]="'HOME.CONTENT.EXAMPLE' | translate"></p>
+
+    <a [routerLink]="getLocalizedUrl('blogs/how-does-a-miscarriage-risk-calculator-work')">
+        {{ 'HOME.CONTENT.EXAMPLE_REF' | translate }}
+    </a>
+</div>
+
+
+
+
+  <h3>{{ 'HOME.CONTENT.HOW_TO_USE' | translate }}</h3>
+  <p>{{ 'HOME.CONTENT.MODE_CHOICE' | translate }}</p>
+  <h4>{{ 'HOME.CONTENT.BASIC_MODE' | translate }}</h4>
+  <ol>
+    <li><strong>{{ 'HOME.CONTENT.BASIC_STEP_1_TITLE' | translate }}</strong> {{ 'HOME.CONTENT.BASIC_STEP_1' | translate }}</li>
+    <li><strong>{{ 'HOME.CONTENT.BASIC_STEP_2_TITLE' | translate }}</strong> {{ 'HOME.CONTENT.BASIC_STEP_2' | translate }}</li>
+    <li><strong>{{ 'HOME.CONTENT.BASIC_STEP_3_TITLE' | translate }}</strong> {{ 'HOME.CONTENT.BASIC_STEP_3' | translate }}</li>
+    <li><strong>{{ 'HOME.CONTENT.BASIC_STEP_4_TITLE' | translate }}</strong> {{ 'HOME.CONTENT.BASIC_STEP_4' | translate }}</li>
+    <li><strong>{{ 'HOME.CONTENT.BASIC_STEP_5_TITLE' | translate }}</strong> {{ 'HOME.CONTENT.BASIC_STEP_5' | translate }}</li>
+    <li><strong>{{ 'HOME.CONTENT.BASIC_STEP_6_TITLE' | translate }}</strong> {{ 'HOME.CONTENT.BASIC_STEP_6' | translate }}</li>
+  </ol>
+  <h4>{{ 'HOME.CONTENT.ADVANCED_MODE' | translate }}</h4>
+  <p>{{ 'HOME.CONTENT.ADVANCED_P1' | translate }}</p>
+  <p>{{ 'HOME.CONTENT.ADVANCED_P2' | translate }}</p>
+  <h3>{{ 'HOME.CONTENT.CALCULATION_TITLE' | translate }}</h3>
+  <p>{{ 'HOME.CONTENT.CALCULATION_INTRO' | translate }}</p>
+  <h4>{{ 'HOME.CONTENT.CALCULATION_STEP_1_TITLE' | translate }}</h4>
+  <p>{{ 'HOME.CONTENT.CALCULATION_STEP_1_P1' | translate }}</p>
+  <p>{{ 'HOME.CONTENT.CALCULATION_STEP_1_P2' | translate }}</p>
+  <p class="muted small">{{ 'HOME.CONTENT.CALCULATION_STEP_1_NOTE' | translate }}</p>
+  <h4>{{ 'HOME.CONTENT.CALCULATION_STEP_2_TITLE' | translate }}</h4>
+  <p>{{ 'HOME.CONTENT.CALCULATION_STEP_2_P1' | translate }}</p>
+  <ul class="plain">
+    <li>{{ 'HOME.CONTENT.RISK_FACTOR_1' | translate }}</li>
+    <li>{{ 'HOME.CONTENT.RISK_FACTOR_2' | translate }}</li>
+    <li>{{ 'HOME.CONTENT.RISK_FACTOR_3' | translate }}</li>
+    <li>{{ 'HOME.CONTENT.RISK_FACTOR_4' | translate }}</li>
+    <li>{{ 'HOME.CONTENT.RISK_FACTOR_5' | translate }}</li>
+    <li>{{ 'HOME.CONTENT.RISK_FACTOR_6' | translate }}</li>
+  </ul>
+  <h4>{{ 'HOME.CONTENT.CALCULATION_STEP_3_TITLE' | translate }}</h4>
+  <p>{{ 'HOME.CONTENT.CALCULATION_STEP_3_P1' | translate }}</p>
+  <p>{{ 'HOME.CONTENT.CALCULATION_STEP_3_P2' | translate }}</p>
+  <h4>{{ 'HOME.CONTENT.CALCULATION_STEP_4_TITLE' | translate }}</h4>
+  <p>{{ 'HOME.CONTENT.CALCULATION_STEP_4_P1' | translate }}</p>
+  <h4>{{ 'HOME.CONTENT.CALCULATION_STEP_5_TITLE' | translate }}</h4>
+  <p>{{ 'HOME.CONTENT.CALCULATION_STEP_5_P1' | translate }}</p>
+  <p class="muted small">{{ 'HOME.CONTENT.CALCULATION_STEP_5_NOTE' | translate }}</p>
+  <h3>{{ 'HOME.CONTENT.UNDERSTANDING_RESULTS_TITLE' | translate }}</h3>
+  <p>{{ 'HOME.CONTENT.UNDERSTANDING_RESULTS_INTRO' | translate }}</p>
+  <ul class="plain">
+    <li><strong>{{ 'HOME.CONTENT.RISK_LOW' | translate }}</strong> {{ 'HOME.CONTENT.RISK_LOW_DESC' | translate }}</li>
+    <li><strong>{{ 'HOME.CONTENT.RISK_TYPICAL' | translate }}</strong> {{ 'HOME.CONTENT.RISK_TYPICAL_DESC' | translate }}</li>
+    <li><strong>{{ 'HOME.CONTENT.RISK_ELEVATED' | translate }}</strong> {{ 'HOME.CONTENT.RISK_ELEVATED_DESC' | translate }}</li>
+    <li><strong>{{ 'HOME.CONTENT.RISK_HIGH' | translate }}</strong> {{ 'HOME.CONTENT.RISK_HIGH_DESC' | translate }}</li>
+    <li><strong>{{ 'HOME.CONTENT.RISK_VERY_HIGH' | translate }}</strong> {{ 'HOME.CONTENT.RISK_VERY_HIGH_DESC' | translate }}</li>
+  </ul>
+  <p>{{ 'HOME.CONTENT.CATEGORY_NOTE' | translate }}</p>
+  <p>{{ 'HOME.CONTENT.RESULTS_CAUTION' | translate }}</p>
+  <h3>{{ 'HOME.CONTENT.MEDICAL_DISCLAIMER_TITLE' | translate }}</h3>
+  <p>{{ 'HOME.CONTENT.MEDICAL_DISCLAIMER_P1' | translate }}</p>
+  <p>{{ 'HOME.CONTENT.MEDICAL_DISCLAIMER_P2' | translate }}</p>
+  <p>{{ 'HOME.CONTENT.MEDICAL_DISCLAIMER_P3' | translate }}</p>
+  <p>{{ 'HOME.CONTENT.MEDICAL_DISCLAIMER_P4' | translate }}</p>
+</section>
+
+
+
+
+<section class="card method">
+
+  <h3>{{ 'HOME.CONTENT.REFERENCES' | translate }}</h3>
+
+ 
+<ol>
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_1' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/30894356/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1136/bmj.l869" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_2' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/18310375/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1097/AOG.0b013e318163747c" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_3' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/33915094/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1016/S0140-6736(21)00682-6" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_4' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/24106937/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1056/NEJMra1302417" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_5' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Barnhart+2016+baseline+dynamics+serum+hCG+early+viable+pregnancy" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.FIND_STUDY' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_6' | translate }}
+    <a href="https://www.eshre.eu/Guidelines-and-Legal/Guidelines/Recurrent-pregnancy-loss" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_GUIDELINE' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_7' | translate }}
+    <a href="https://www.acog.org/clinical/clinical-guidance/practice-bulletin/articles/2018/11/early-pregnancy-loss" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_GUIDELINE' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_8' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/19888046/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1097/AOG.0b013e3181b79796" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_9' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/17305901/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1111/j.1471-0528.2006.01193.x" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_10' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/24518810/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1093/aje/kwt334" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_11' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Metwally+Effect+of+increased+body+mass+index+on+pregnancy+outcome+2008" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.FIND_STUDY' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_12' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/21558126/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1136/bmj.d2616" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_13' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/12042293/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1093/humrep/17.6.1649" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_14' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/21830244/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1002/uog.10056" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_15' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/18339376/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1016/j.fertnstert.2008.01.051" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_16' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/12648968/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1016/S0140-6736(03)12771-7" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_17' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/18757447/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1093/humrep/den321" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_18' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/21508763/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1097/AOG.0b013e31821568de" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_19' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/7658510/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.7863/jum.1995.14.6.431" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_20' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/1182090/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1111/j.1471-0528.1975.tb00710.x" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_21' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/2611170/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1111/j.1471-0528.1989.tb03229.x" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_22' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/26329421/" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.VIEW_STUDY' | translate }}</a>
+    |
+    <a href="https://doi.org/10.1017/S1368980015002463" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.DOI' | translate }}</a>
+  </li>
+
+  <li>
+    {{ 'HOME.CONTENT.REFERENCE_23' | translate }}
+    <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Andersen+maternal+alcohol+spontaneous+abortion+2012" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.FIND_RESEARCH' | translate }}</a>
+    |
+    <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Maconochie+alcohol+miscarriage+2007" target="_blank" rel="noopener noreferrer">{{ 'HOME.CONTENT.RELATED_RESEARCH' | translate }}</a>
+  </li>
+</ol>
+
+</section>

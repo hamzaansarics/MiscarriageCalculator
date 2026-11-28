@@ -1,0 +1,10 @@
+/
+/miscarriage-calculator
+/contactus
+/blogs/
+/aboutus
+/privacy-policy
+/faqs
+/help
+/terms
+/disclaimer

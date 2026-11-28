@@ -1,0 +1,154 @@
+
+<header class="navbar">
+  <div class="navbar__container">
+
+    <!-- Brand / Home -->
+    <a
+      class="navbar__brand"
+      [routerLink]="getLocalizedUrl('')"
+      [attr.aria-label]="'NAVBAR.GO_HOME' | translate">
+
+      <img
+        src="https://nearbyme.site/uploads/app-images/pregnancycare.webp"
+        style="width: 25px;height: 25px;margin-right: 4px;"
+      >
+
+      <span>Pregnancy<span class="brand-light">Care</span></span>
+    </a>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      type="button"
+      class="navbar__toggle"
+      [class.is-active]="isMenuOpen"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-controls="navbarMenu"
+      [attr.aria-label]="'NAVBAR.TOGGLE_MENU' | translate"
+      (click)="toggleMenu()">
+
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+
+    </button>
+
+    <!-- Navigation -->
+    <nav
+      id="navbarMenu"
+      class="navbar__menu"
+      [class.is-active]="isMenuOpen"
+      [attr.aria-label]="'NAVBAR.MAIN_NAVIGATION' | translate">
+
+      <ul class="navbar__list">
+
+        <!-- Home -->
+        <li class="navbar__item">
+          <a
+            class="navbar__link"
+            [routerLink]="getLocalizedUrl('')"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMenu()">
+
+            {{ 'NAVBAR.HOME' | translate }}
+          </a>
+        </li>
+
+        <!-- Blogs -->
+        <li class="navbar__item">
+          <a
+            class="navbar__link"
+            [routerLink]="getLocalizedUrl('blogs')"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMenu()">
+
+            {{ 'NAVBAR.BLOGS' | translate }}
+          </a>
+        </li>
+
+        <!-- About Us -->
+        <li class="navbar__item">
+          <a
+            class="navbar__link"
+            [routerLink]="getLocalizedUrl('aboutus')"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMenu()">
+
+            {{ 'NAVBAR.ABOUT' | translate }}
+          </a>
+        </li>
+
+        <!-- Contact Us -->
+        <li class="navbar__item">
+          <a
+            class="navbar__link"
+            [routerLink]="getLocalizedUrl('contactus')"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMenu()">
+
+            {{ 'NAVBAR.CONTACT' | translate }}
+          </a>
+        </li>
+
+        <!-- Language Selector -->
+        <li class="navbar__item language-selector">
+          <select
+            [attr.aria-label]="'NAVBAR.SELECT_LANGUAGE' | translate"
+            [value]="languageService.currentLanguage"
+            (change)="onLanguageChange($any($event.target).value)">
+
+            <option value="en">
+              {{ 'NAVBAR.ENGLISH' | translate }}
+            </option>
+
+            <option value="ur">
+              {{ 'NAVBAR.URDU' | translate }}
+            </option>
+
+            <option value="hi">
+              {{ 'NAVBAR.HINDI' | translate }}
+            </option>
+
+            <option value="ar">
+              {{ 'NAVBAR.ARABIC' | translate }}
+            </option>
+
+            <option value="zh">
+              {{ 'NAVBAR.CHINESE' | translate }}
+            </option>
+
+            <option value="es">
+              {{ 'NAVBAR.SPANISH' | translate }}
+            </option>
+
+          </select>
+        </li>
+
+        <!-- Theme Toggle -->
+        <button
+          type="button"
+          class="theme-toggle"
+          [class.is-dark]="isDarkMode"
+          [attr.aria-label]="isDarkMode
+            ? ('NAVBAR.SWITCH_TO_DAY' | translate)
+            : ('NAVBAR.SWITCH_TO_NIGHT' | translate)"
+          [attr.title]="isDarkMode
+            ? ('NAVBAR.SWITCH_TO_DAY' | translate)
+            : ('NAVBAR.SWITCH_TO_NIGHT' | translate)"
+          (click)="toggleTheme()">
+
+          <span class="theme-toggle__icon">
+            {{ isDarkMode ? '☀︎' : '⏾' }}
+          </span>
+
+        </button>
+
+      </ul>
+
+    </nav>
+
+  </div>
+</header>

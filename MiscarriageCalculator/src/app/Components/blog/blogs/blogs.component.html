@@ -1,0 +1,55 @@
+
+<div class="gallery-page container">
+  <header class="page-header">
+    <div class="page-title">
+      <h1>{{ 'BLOGS_PAGE.TITLE' | translate }}</h1>
+    </div>
+  </header>
+
+  <main>
+    <div class="template-grid">
+      <article class="template-card" *ngFor="let template of visibleTemplates">
+
+        <div class="preview">
+          <img
+            [src]="template.image"
+            [alt]="(template.nameKey | translate) + ' template preview'"
+            loading="lazy"
+          />
+
+          <span class="preview-overlay">
+            <button type="button" (click)="openTemplate(template)">
+              {{ 'BLOGS_PAGE.PREVIEW_BUTTON' | translate }}
+            </button>
+          </span>
+        </div>
+
+        <div class="card-content">
+          <h2 [title]="template.nameKey | translate">
+            <a
+              [routerLink]="getLocalizedUrl(template.route)"
+              [attr.aria-label]="'BLOGS_PAGE.READ_ARTICLE' | translate:{ title: (template.nameKey | translate) }"
+            >
+              {{ template.nameKey | translate }}
+            </a>
+          </h2>
+
+          <span>
+            {{ 'BLOGS_PAGE.CARD_DESCRIPTION' | translate }}
+          </span>
+        </div>
+
+      </article>
+    </div>
+
+    <div class="empty-state" *ngIf="visibleTemplates.length === 0">
+      <h2>{{ 'BLOGS_PAGE.EMPTY_TITLE' | translate }}</h2>
+
+      <p>{{ 'BLOGS_PAGE.EMPTY_DESCRIPTION' | translate }}</p>
+
+      <button type="button" (click)="resetFilters()">
+        {{ 'BLOGS_PAGE.CLEAR_FILTERS' | translate }}
+      </button>
+    </div>
+  </main>
+</div>

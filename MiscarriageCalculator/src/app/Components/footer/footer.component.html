@@ -1,0 +1,32 @@
+
+<div class="site-footer">
+
+  <p class="site-footer__links">
+
+    <a [routerLink]="getLocalizedUrl('privacy-policy')">
+      {{ 'FOOTER.PRIVACY' | translate }},
+    </a>
+
+    <a [routerLink]="getLocalizedUrl('faqs')">
+      {{ 'FOOTER.FAQS' | translate }},
+    </a>
+
+    <a [routerLink]="getLocalizedUrl('help')">
+      {{ 'FOOTER.HELP' | translate }},
+    </a>
+
+    <a [routerLink]="getLocalizedUrl('terms')">
+      {{ 'FOOTER.TERMS' | translate }},
+    </a>
+
+    <a [routerLink]="getLocalizedUrl('disclaimer')">
+      {{ 'FOOTER.DISCLAIMER' | translate }}
+    </a>
+
+  </p>
+
+  <p class="site-footer__copyright">
+    {{ 'FOOTER.COPYRIGHT' | translate }}
+  </p>
+
+</div>
