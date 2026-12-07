@@ -195,6 +195,7 @@ export class BlogsComponent implements OnInit {
     {
       id: 1,
       nameKey: 'BLOGS_PAGE.ARTICLES.MISCARRIAGE_CALCULATOR_WORK',
+      description:'BLOGS_PAGE.CARD_DESCRIPTION',
       type: 'Free',
       downloads: 831,
       reviews: 0,
@@ -202,6 +203,18 @@ export class BlogsComponent implements OnInit {
       category: 'Tailwind',
       dateAdded: 6,
       route: 'blogs/how-does-a-miscarriage-risk-calculator-work'
+    },
+    {
+      id: 2,
+      nameKey: 'MIS_CARRIAGE_ARTICLE.TITLE',
+      description:'MIS_CARRIAGE_ARTICLE.INTRO',
+      type: 'Free',
+      downloads: 831,
+      reviews: 0,
+      image: 'https://pregnancycare.online/uploads/app-images/miscarriage-risk-calculator-understanding-your-pregnancy.webp',
+      category: 'Tailwind',
+      dateAdded: 6,
+      route: 'blogs/miscarriage-risk-calculator-understanding-your-pregnancy'
     }
   ];
 

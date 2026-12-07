@@ -1,4 +1,314 @@
 {
+    "SEO": {
+    "HOME": {
+      "TITLE": "Calculadora gratuita de riesgo de aborto espontáneo | PregnancyCare",
+      "DESCRIPTION": "Estime el riesgo de pérdida del embarazo utilizando la edad materna, la edad gestacional, los hallazgos ecográficos, los antecedentes del embarazo y determinados factores clínicos.",
+      "PAGE_NAME": "Calculadora de riesgo de aborto espontáneo",
+      "PAGE_DESCRIPTION": "PregnancyCare ofrece una estimación estadística educativa del riesgo de pérdida del embarazo basada en información del embarazo, antecedentes médicos y hallazgos clínicos seleccionados."
+    },
+    "ABOUT": {
+      "TITLE": "Sobre nosotros | PregnancyCare",
+      "DESCRIPTION": "Conozca PregnancyCare, nuestra misión de facilitar el acceso a información sobre la salud durante el embarazo y nuestra calculadora educativa de riesgo de aborto espontáneo.",
+      "PAGE_NAME": "Sobre PregnancyCare",
+      "PAGE_DESCRIPTION": "Conozca la plataforma PregnancyCare, sus objetivos, su enfoque educativo y el equipo que está detrás del sitio web."
+    },
+    "CONTACT": {
+      "TITLE": "Contacto | PregnancyCare",
+      "DESCRIPTION": "Póngase en contacto con PregnancyCare para consultas, comentarios sobre el sitio web, asistencia técnica o preguntas sobre nuestra calculadora educativa.",
+      "PAGE_NAME": "Contacto con PregnancyCare",
+      "PAGE_DESCRIPTION": "Contacte con el equipo de PregnancyCare para consultas generales, comentarios y asistencia técnica."
+    },
+    "BLOG_ARTICLE": {
+      "TITLE": "¿Cómo funciona una calculadora de riesgo de aborto espontáneo? | PregnancyCare",
+      "DESCRIPTION": "Descubra cómo una calculadora de riesgo de aborto espontáneo estima la pérdida del embarazo mediante la edad materna, la edad gestacional, los hallazgos ecográficos, los antecedentes y métodos estadísticos.",
+      "PAGE_NAME": "¿Cómo funciona una calculadora de riesgo de aborto espontáneo?",
+      "PAGE_DESCRIPTION": "Una explicación educativa de cómo los modelos estadísticos combinan la edad materna, la edad gestacional, los antecedentes del embarazo y los hallazgos clínicos para estimar el riesgo de pérdida gestacional.",
+      "ARTICLE_SECTION": "Salud durante el embarazo",
+      "KEYWORDS": "calculadora de riesgo de aborto espontáneo, estimación del riesgo del embarazo, estadísticas de pérdida gestacional, edad gestacional, hallazgos ecográficos",
+      "HOME": "Inicio",
+      "BREADCRUMB_BLOGS": "Blogs"
+    },
+    "FAQS": {
+      "TITLE": "Preguntas frecuentes | PregnancyCare",
+      "DESCRIPTION": "Encuentre respuestas a preguntas frecuentes sobre las estimaciones del riesgo de aborto espontáneo, las funciones de la calculadora y las limitaciones de las predicciones estadísticas.",
+      "PAGE_NAME": "Preguntas frecuentes",
+      "PAGE_DESCRIPTION": "Respuestas a preguntas frecuentes sobre la calculadora de riesgo de aborto espontáneo de PregnancyCare, sus estimaciones y su finalidad educativa."
+    },
+    "HELP": {
+      "TITLE": "Ayuda y guía de usuario | PregnancyCare",
+      "DESCRIPTION": "Aprenda a utilizar la calculadora de riesgo de aborto espontáneo de PregnancyCare, introducir sus datos y comprender la estimación del riesgo.",
+      "PAGE_NAME": "Centro de ayuda de PregnancyCare",
+      "PAGE_DESCRIPTION": "Instrucciones y orientación para utilizar la calculadora PregnancyCare y comprender sus resultados."
+    },
+    "PRIVACY": {
+      "TITLE": "Política de privacidad | PregnancyCare",
+      "DESCRIPTION": "Consulte la política de privacidad de PregnancyCare para comprender cómo se gestiona la información del sitio web y cómo se aborda la privacidad de los usuarios.",
+      "PAGE_NAME": "Política de privacidad",
+      "PAGE_DESCRIPTION": "La política de privacidad de PregnancyCare explica el enfoque del sitio web respecto al tratamiento de la información y la privacidad de los usuarios."
+    },
+    "TERMS": {
+      "TITLE": "Términos y condiciones | PregnancyCare",
+      "DESCRIPTION": "Consulte los términos y condiciones que regulan el acceso y el uso del sitio web PregnancyCare y sus herramientas educativas.",
+      "PAGE_NAME": "Términos y condiciones",
+      "PAGE_DESCRIPTION": "Los términos y condiciones explican las normas y limitaciones aplicables al uso del sitio web PregnancyCare."
+    },
+    "DISCLAIMER": {
+      "TITLE": "Aviso médico | PregnancyCare",
+      "DESCRIPTION": "Conozca las limitaciones médicas y estadísticas de la calculadora de riesgo de aborto espontáneo de PregnancyCare. Sus estimaciones son educativas y no constituyen un diagnóstico médico.",
+      "PAGE_NAME": "Aviso médico",
+      "PAGE_DESCRIPTION": "Información importante sobre la finalidad educativa, las limitaciones estadísticas y el uso adecuado de la calculadora PregnancyCare."
+    },
+    "BLOG_MISCARRIAGE": {
+  "TITLE": "Calculadora de riesgo de aborto espontáneo: riesgo por semana, edad y ecografía",
+  "DESCRIPTION": "Descubre cómo una calculadora de riesgo de aborto espontáneo estima el riesgo de pérdida del embarazo según la edad materna, la semana de gestación, el latido cardíaco, los hallazgos de la ecografía y los antecedentes del embarazo.",
+  "PAGE_NAME": "Guía de la calculadora de riesgo de aborto espontáneo",
+  "PAGE_DESCRIPTION": "Una guía educativa que explica cómo se evalúa el riesgo de aborto espontáneo según la semana del embarazo, la edad materna, el latido fetal, los hallazgos de la ecografía y los antecedentes obstétricos.",
+  "TOPIC_NAME": "Aborto espontáneo",
+  "BREADCRUMB_HOME": "Inicio",
+  "BREADCRUMB_BLOG": "Blog",
+  "BREADCRUMB_PAGE": "Calculadora de riesgo de aborto espontáneo"
+}
+  },
+  "MIS_CARRIAGE_ARTICLE": {
+    "TITLE": "Calculadora de riesgo de aborto espontáneo: conoce tu riesgo de pérdida del embarazo por semana, edad y hallazgos de la ecografía",
+    "INTRO": "El embarazo puede traer ilusión, esperanza y, a veces, mucha incertidumbre. Durante las primeras semanas es natural preguntarse si todo avanza con normalidad y qué factores pueden influir en la probabilidad de un aborto espontáneo. Una calculadora de riesgo de aborto espontáneo puede ayudar a organizar datos importantes del embarazo, como la edad materna, la edad gestacional, los antecedentes de embarazos previos y los hallazgos de la ecografía, en una estimación estadística comprensible. En esta guía explicamos cómo se evalúa el riesgo de aborto espontáneo, cómo puede cambiar a lo largo del embarazo y qué significa realmente un porcentaje calculado.",
+    "HERO_IMAGE_ALT": "Mujer embarazada revisando información sobre su embarazo en una tableta",
+    "HERO_CAPTION": "Comprender la información del embarazo puede ayudar a los futuros padres a mantener conversaciones más informadas con sus profesionales de la salud.",
+    "WHAT_IS": {
+      "TITLE": "¿Qué es una calculadora de riesgo de aborto espontáneo?",
+      "P1": "Una calculadora de riesgo de aborto espontáneo es una herramienta estadística en línea diseñada para estimar la probabilidad de pérdida del embarazo a partir de factores maternos, del embarazo y médicos seleccionados. Según la calculadora, estos factores pueden incluir la edad de la persona embarazada, la semana actual de embarazo, los abortos espontáneos previos, los hallazgos de la ecografía, el estado del latido cardíaco fetal y las afecciones de salud relevantes.",
+      "P2": "En lugar de considerar que todos los embarazos tienen el mismo nivel de riesgo, una calculadora de probabilidad de aborto espontáneo combina varios datos para generar una estimación más relevante para la información introducida.",
+      "P3": "Por ejemplo, dos personas con la misma edad gestacional pueden tener riesgos estimados distintos porque sus edades, antecedentes de embarazo o hallazgos ecográficos son diferentes. Por eso, considerar varios factores en conjunto aporta más contexto que basarse en una única estadística general.",
+      "P4": "Es importante entender que una calculadora de aborto espontáneo no diagnostica un aborto espontáneo ni determina si un embarazo concreto continuará. Ofrece una estimación estadística basada en la información y los supuestos que utiliza su modelo subyacente."
+    },
+    "HOW_IT_WORKS": {
+      "TITLE": "¿Cómo funciona una calculadora de riesgo de aborto espontáneo?",
+      "P1": "Una calculadora de riesgo de aborto espontáneo suele funcionar combinando información procedente de la investigación médica y de modelos estadísticos. El cálculo exacto depende de la metodología de cada herramienta.",
+      "P2": "Una calculadora más completa puede tener en cuenta la siguiente información:",
+      "AGE": {
+        "TITLE": "1. Edad materna",
+        "TEXT": "La edad materna es un factor importante en la investigación sobre el aborto espontáneo. La probabilidad de pérdida del embarazo suele aumentar con la edad, sobre todo porque la calidad de los óvulos y la probabilidad de anomalías cromosómicas cambian con el tiempo."
+      },
+      "GESTATIONAL_AGE": {
+        "TITLE": "2. Edad gestacional",
+        "TEXT": "La etapa actual del embarazo importa porque la probabilidad de pérdida no es constante desde la concepción hasta el final del primer trimestre. Las estimaciones de riesgo se ven influidas por cuánto ha avanzado el embarazo y por lo que se ha establecido mediante la valoración clínica."
+      },
+      "PREGNANCY_HISTORY": {
+        "TITLE": "3. Antecedentes de embarazos previos",
+        "TEXT": "Los antecedentes de abortos espontáneos previos pueden influir en las estimaciones estadísticas. El número de pérdidas anteriores, de nacidos vivos previos y de otros resultados de embarazo puede aportar información adicional sobre los antecedentes obstétricos."
+      },
+      "HEARTBEAT": {
+        "TITLE": "4. Estado del latido cardíaco fetal",
+        "TEXT": "Una ecografía que confirma actividad cardíaca embrionaria aporta información importante sobre un embarazo temprano. La edad gestacional a la que se detecta el latido también importa al interpretar los hallazgos."
+      },
+      "ULTRASOUND": {
+        "TITLE": "5. Mediciones ecográficas",
+        "TEXT": "Los hallazgos ecográficos pueden incluir la longitud cráneo-caudal (CRL), el diámetro medio del saco (MSD), el aspecto del saco vitelino y la presencia de un hematoma subcoriónico. Estos hallazgos deben interpretarse en relación con la edad gestacional y con el cuadro clínico completo."
+      },
+      "MEDICAL_LIFESTYLE": {
+        "TITLE": "6. Factores médicos y de estilo de vida",
+        "TEXT": "Ciertas afecciones médicas, como la diabetes mal controlada, los trastornos tiroideos y el síndrome antifosfolípido, pueden ser relevantes para el riesgo del embarazo. El tabaquismo, el consumo de alcohol y otros factores de estilo de vida también pueden tenerse en cuenta en contextos clínicos apropiados."
+      },
+      "P3": "Lo importante es que ningún factor por sí solo cuenta toda la historia. Un modelo estadístico combina la información relevante para generar una estimación global."
+    },
+    "RISK_BY_WEEK": {
+      "TITLE": "Riesgo de aborto espontáneo por semana de embarazo: ¿cambia el riesgo con el tiempo?",
+      "P1": "Una de las preguntas más frecuentes al principio del embarazo es si la probabilidad de aborto espontáneo disminuye con cada semana que pasa.",
+      "P2": "En general, el riesgo de aborto espontáneo cambia a lo largo del embarazo. Muchas pérdidas tempranas ocurren durante el primer trimestre, y la probabilidad de pérdida suele disminuir a medida que el embarazo avanza y se establecen hallazgos clínicos tranquilizadores.",
+      "P3": "Sin embargo, no existe un único porcentaje de aborto espontáneo que se aplique a todas las personas en una semana concreta de embarazo. La edad, los antecedentes de embarazo, los hallazgos ecográficos y la población estudiada influyen en las estimaciones publicadas.",
+      "WEEKS_4_5": {
+        "TITLE": "Riesgo de aborto espontáneo durante las semanas 4–5",
+        "TEXT": "Se trata de etapas muy tempranas del embarazo. Es posible que la ecografía aún no muestre todas las estructuras que se esperan más adelante en el primer trimestre. Dependiendo del momento de la ovulación y de la implantación, puede ser simplemente demasiado pronto para sacar conclusiones de una ecografía temprana."
+      },
+      "WEEKS_6_7": {
+        "TITLE": "Riesgo de aborto espontáneo durante las semanas 6–7",
+        "TEXT": "Durante este periodo, una ecografía puede aportar más información sobre el saco gestacional, el saco vitelino, el embrión y la actividad cardíaca. Sin embargo, los hallazgos dependen de la etapa real de desarrollo, del tipo de ecografía y de la precisión de las mediciones."
+      },
+      "WEEKS_8_10": {
+        "TITLE": "Riesgo de aborto espontáneo durante las semanas 8–10",
+        "TEXT": "A medida que avanza el embarazo, los hallazgos ecográficos pueden ofrecer una tranquilidad adicional cuando el desarrollo es adecuado y hay actividad cardíaca. Aun así, las estimaciones de riesgo deben tener en cuenta la edad materna y los antecedentes de embarazo en lugar de basarse solo en la edad gestacional."
+      },
+      "WEEKS_11_12": {
+        "TITLE": "Riesgo de aborto espontáneo durante las semanas 11–12 y posteriores",
+        "TEXT": "Al final del primer trimestre, la probabilidad de aborto espontáneo es generalmente menor que en las primeras semanas. No obstante, ninguna semana de gestación garantiza que no puedan producirse complicaciones."
+      },
+      "P4": "Por eso, una calculadora de aborto espontáneo por semana debe entenderse como una estimación basada en varias variables, no como una cuenta atrás fija ni como una garantía del resultado del embarazo."
+    },
+    "MATERNAL_AGE": {
+      "TITLE": "¿Cómo afecta la edad materna a la probabilidad de aborto espontáneo?",
+      "P1": "La edad materna es uno de los factores mejor establecidos asociados con el riesgo de aborto espontáneo. Las investigaciones sugieren que la probabilidad de pérdida del embarazo es relativamente baja en los grupos de edad adulta más jóvenes y aumenta a medida que sube la edad materna.",
+      "P2": "Un gran estudio noruego basado en registros, publicado en el BMJ en 2019, examinó 421.201 embarazos. Observó que el riesgo de aborto espontáneo fue más bajo entre las mujeres de 25 a 29 años, de aproximadamente un 10 %, y aumentó considerablemente en los grupos de mayor edad.",
+      "P3": "Esta relación se asocia en parte con los cambios relacionados con la edad en la calidad de los óvulos y con una mayor probabilidad de anomalías cromosómicas en los embriones.",
+      "P4": "Sin embargo, la edad es solo una parte del panorama. Muchas personas de finales de los treinta y de los cuarenta tienen embarazos exitosos. Una estadística a nivel poblacional nunca debe interpretarse como una predicción del resultado de una persona concreta.",
+      "AGE_ALONE": {
+        "TITLE": "Por qué la edad por sí sola no basta",
+        "P1": "Piensa en dos embarazos hipotéticos de personas de la misma edad. Uno puede tener un latido confirmado y hallazgos ecográficos tranquilizadores, mientras que el otro puede estar en una etapa más temprana, sin una valoración ecográfica completa.",
+        "P2": "Sus circunstancias clínicas son distintas. Una calculadora que considera la etapa del embarazo y los hallazgos ecográficos junto con la edad puede aportar más contexto que una estimación basada solo en la edad."
+      }
+    },
+    "FETAL_HEARTBEAT": {
+      "TITLE": "¿Detectar el latido cardíaco fetal reduce el riesgo de aborto espontáneo?",
+      "P1": "Ver actividad cardíaca en una ecografía de embarazo temprano puede ser un hito importante y tranquilizador. Confirma que la actividad cardíaca embrionaria es visible en el momento de la exploración.",
+      "P2": "En muchos embarazos, la probabilidad estimada de un aborto espontáneo posterior disminuye una vez confirmado el latido. La estimación exacta depende de la edad gestacional, la edad materna, los antecedentes de embarazo y otros hallazgos clínicos.",
+      "TIMING": {
+        "TITLE": "Por qué importa el momento en que se detecta el latido",
+        "P1": "La actividad cardíaca se valora, por lo general, en relación con la etapa de desarrollo del embrión. Una ecografía realizada muy pronto puede no mostrar los mismos hallazgos que una realizada varios días después.",
+        "P2": "Por eso los profesionales de la salud interpretan una ecografía con base en la exploración completa y no en una única medición aislada."
+      },
+      "NOT_DETECTED": {
+        "TITLE": "¿Qué pasa si no se detecta el latido?",
+        "P1": "No detectar el latido en una ecografía temprana no confirma automáticamente un aborto espontáneo. Una datación incorrecta del embarazo, una exploración muy temprana y las limitaciones técnicas pueden afectar a lo que se ve.",
+        "P2": "Los profesionales de la salud utilizan criterios ecográficos establecidos y, cuando es necesario, repiten las exploraciones para determinar si el embarazo se desarrolla con normalidad.",
+        "P3": "Si el informe de la ecografía no es concluyente, comenta los hallazgos y el seguimiento recomendado con tu profesional de la salud en lugar de basarte en un porcentaje de riesgo en línea."
+      }
+    },
+    "ULTRASOUND_FINDINGS": {
+      "TITLE": "¿Cómo influyen los hallazgos de la ecografía en el riesgo de aborto espontáneo?",
+      "P1": "La ecografía proporciona información sobre el desarrollo del embarazo temprano que no puede obtenerse solo a partir de la edad gestacional.",
+      "CRL": {
+        "TITLE": "Longitud cráneo-caudal (CRL)",
+        "TEXT": "La longitud cráneo-caudal mide el embrión desde la parte superior de la cabeza hasta la parte inferior del cuerpo. Ayuda a valorar el tamaño embrionario y a estimar la edad gestacional durante el embarazo temprano."
+      },
+      "MSD": {
+        "TITLE": "Diámetro medio del saco (MSD)",
+        "TEXT": "El diámetro medio del saco es una medición ecográfica basada en el saco gestacional. Puede ayudar a valorar el desarrollo del embarazo temprano, en particular antes de que el embrión sea claramente medible."
+      },
+      "YOLK_SAC": {
+        "TITLE": "Saco vitelino",
+        "TEXT": "El saco vitelino es una estructura del embarazo temprano que puede verse dentro del saco gestacional. Su aspecto y tamaño pueden aportar información adicional durante la valoración ecográfica."
+      },
+      "SUBCHORIONIC_HEMATOMA": {
+        "TITLE": "Hematoma subcoriónico",
+        "TEXT": "Un hematoma subcoriónico es una zona de sangrado entre las membranas del embarazo y la pared del útero. Su importancia clínica varía según factores como el tamaño, la localización, los síntomas y la etapa del embarazo."
+      },
+      "P2": "Los hallazgos ecográficos deben considerarse siempre en conjunto. Una única medición o hallazgo no debe utilizarse de forma aislada para diagnosticar una pérdida del embarazo."
+    },
+    "PREVIOUS_MISCARRIAGES": {
+      "TITLE": "¿Pueden los abortos espontáneos previos afectar al riesgo de otro aborto espontáneo?",
+      "P1": "Los resultados de embarazos anteriores son otra parte importante de los antecedentes obstétricos.",
+      "P2": "La investigación ha encontrado una asociación entre un aborto espontáneo previo y la probabilidad de aborto espontáneo en un embarazo posterior. El grado de asociación suele aumentar con el número de pérdidas anteriores.",
+      "P3": "Un estudio del BMJ de 2019 encontró que las probabilidades (odds) de aborto espontáneo ajustadas por edad aumentaron tras uno, dos y tres abortos espontáneos previos consecutivos.",
+      "P4": "Sin embargo, haber tenido uno o incluso dos abortos espontáneos no significa que otra pérdida sea inevitable. El Royal College of Obstetricians and Gynaecologists explica que la mayoría de los abortos espontáneos son hechos aislados y que hay buenas probabilidades de un embarazo sano en el futuro.",
+      "P5": "Las personas que han sufrido pérdidas de embarazo recurrentes pueden beneficiarse de una evaluación médica para identificar posibles afecciones que contribuyan y para hablar sobre la atención adecuada."
+    },
+    "OTHER_FACTORS": {
+      "TITLE": "Otros factores que pueden asociarse con el riesgo de aborto espontáneo",
+      "P1": "Además de la edad, la etapa del embarazo y los hallazgos ecográficos, otros factores pueden ser relevantes al valorar los antecedentes obstétricos.",
+      "THYROID": "Trastornos tiroideos: algunas anomalías de la tiroides pueden asociarse con un mayor número de complicaciones del embarazo.",
+      "DIABETES": "Diabetes: la diabetes mal controlada puede aumentar los riesgos del embarazo.",
+      "APS": "Síndrome antifosfolípido: esta enfermedad autoinmune puede asociarse con pérdidas de embarazo recurrentes.",
+      "UTERINE": "Anomalías uterinas: ciertas diferencias estructurales del útero pueden afectar a los resultados del embarazo.",
+      "SMOKING": "Tabaquismo: fumar se asocia con una mayor probabilidad de complicaciones del embarazo.",
+      "ALCOHOL": "Consumo de alcohol: se debe evitar el alcohol durante el embarazo.",
+      "PREVIOUS_COMPLICATIONS": "Complicaciones de embarazos previos: los resultados de embarazos anteriores pueden aportar un contexto clínico útil.",
+      "ASSISTED_REPRODUCTION": "Reproducción asistida: la FIV, la ICSI, los óvulos de donante y las pruebas genéticas de embriones pueden influir en cómo se interpretan los antecedentes del embarazo y la evidencia disponible.",
+      "P2": "Estos factores no tienen todos el mismo nivel de evidencia científica y su importancia varía entre las personas. Algunas afecciones son tratables, por lo que es importante comentar los antecedentes médicos relevantes con un profesional de la salud."
+    },
+    "HOW_TO_CALCULATE": {
+      "TITLE": "Cómo calcular tu riesgo de aborto espontáneo",
+      "P1": "Si quieres entender cómo pueden relacionarse distintos factores del embarazo con la probabilidad de aborto espontáneo, puedes usar una calculadora de riesgo de aborto espontáneo en línea.",
+      "P2": "La calculadora de riesgo de aborto espontáneo de PregnancyCare está diseñada para reunir datos seleccionados del embarazo y los antecedentes médicos y generar una estimación estadística con fines educativos.",
+      "STEP_1": {
+        "TITLE": "Paso 1: introduce los datos de tu embarazo",
+        "TEXT": "Empieza por tu edad materna y la edad gestacional actual. Introduce tu semana de embarazo y los demás datos que se soliciten."
+      },
+      "STEP_2": {
+        "TITLE": "Paso 2: añade la información de la ecografía",
+        "TEXT": "Si dispones de ella, introduce los hallazgos ecográficos relevantes, como el estado del latido, la longitud cráneo-caudal, el diámetro medio del saco, la información del saco vitelino y otros hallazgos de la ecografía."
+      },
+      "STEP_3": {
+        "TITLE": "Paso 3: proporciona tus antecedentes de embarazo",
+        "TEXT": "Incluye los abortos espontáneos previos, los nacidos vivos, los antecedentes de muerte fetal y otra información relevante sobre embarazos anteriores."
+      },
+      "STEP_4": {
+        "TITLE": "Paso 4: incluye los factores médicos relevantes",
+        "TEXT": "Según el modo de la calculadora, es posible que puedas indicar información sobre trastornos tiroideos, diabetes, síndrome antifosfolípido, factores de estilo de vida y concepción asistida."
+      },
+      "STEP_5": {
+        "TITLE": "Paso 5: revisa tu estimación",
+        "TEXT": "Tras introducir la información requerida, revisa el porcentaje de riesgo estimado y su explicación. Recuerda que el resultado es una estimación basada en un modelo, no un diagnóstico clínico."
+      },
+      "EXPLORE_LABEL": "Explora la herramienta:",
+      "EXPLORE_LINK": "Usa la calculadora de riesgo de aborto espontáneo de PregnancyCare",
+      "EXPLORE_DESCRIPTION": "para ver cómo contribuyen ciertos factores del embarazo y médicos a una estimación de riesgo con fines educativos."
+    },
+    "UNDERSTAND_PERCENTAGE": {
+      "TITLE": "Cómo entender tu porcentaje de riesgo de aborto espontáneo",
+      "P1": "Una de las cosas más importantes al usar una calculadora de probabilidades de aborto espontáneo es entender la diferencia entre probabilidad y certeza.",
+      "P2": "Supongamos que una estimación estadística hipotética muestra un 10 % de riesgo de pérdida del embarazo dentro del periodo de resultado definido por el modelo.",
+      "P3": "Esto no significa que se espere que ocurra una pérdida del embarazo. Significa que el modelo estima una probabilidad del 10 % para el resultado definido, con la correspondiente probabilidad del 90 % de no experimentar ese resultado durante el mismo periodo.",
+      "P4": "La estimación no es una garantía. Se basa en los datos y supuestos del modelo y en la exactitud de la información introducida.",
+      "LOWER_RISK": {
+        "TITLE": "¿Qué significa un riesgo estimado más bajo?",
+        "TEXT": "Una estimación más baja indica que los factores introducidos en la calculadora se asocian con una probabilidad estadística menor de pérdida del embarazo según su modelo. No significa que las complicaciones sean imposibles."
+      },
+      "HIGHER_RISK": {
+        "TITLE": "¿Qué significa un riesgo estimado más alto?",
+        "TEXT": "Una estimación más alta indica que los factores introducidos se asocian con una probabilidad estadística mayor. No establece que se esté produciendo ni que vaya a producirse un aborto espontáneo."
+      },
+      "P5": "Si tienes síntomas preocupantes o un resultado anormal en la ecografía, la valoración médica es más importante que la categoría numérica de la calculadora."
+    },
+    "PREDICTION": {
+      "TITLE": "¿Puede una calculadora de riesgo de aborto espontáneo predecir un aborto espontáneo?",
+      "P1": "Ninguna calculadora en línea puede predecir con exactitud total el resultado de un embarazo concreto.",
+      "P2": "Los modelos estadísticos utilizan patrones observados en grupos de embarazos para estimar probabilidades. Incluso un modelo que considere múltiples factores no puede contemplar todas las diferencias biológicas, la evolución clínica ni las complicaciones inesperadas.",
+      "P3": "Por tanto, una calculadora debe considerarse un recurso educativo que ayuda a explicar los factores relevantes, no un sustituto de las ecografías, los análisis de sangre ni el consejo médico profesional."
+    },
+    "WHEN_TO_CONTACT": {
+      "TITLE": "¿Cuándo debes contactar con un profesional de la salud?",
+      "P1": "No uses una calculadora de aborto espontáneo para decidir si un sangrado o un dolor requiere atención médica.",
+      "P2": "Contacta con tu profesional de la salud de inmediato si presentas sangrado vaginal, dolor abdominal persistente, flujo inusual o síntomas que te preocupen durante el embarazo.",
+      "P3": "Busca atención médica de urgencia si tienes un sangrado abundante, dolor abdominal intenso, dolor en la punta del hombro, desmayos o mareos importantes. Estos síntomas pueden indicar en ocasiones una complicación urgente del embarazo, incluido un embarazo ectópico.",
+      "P4": "Si ya has sufrido una pérdida del embarazo, abortos espontáneos recurrentes o un resultado ecográfico incierto, tu equipo de salud puede explicarte las pruebas y el seguimiento adecuados."
+    },
+    "FAQ": {
+      "TITLE": "Preguntas frecuentes sobre las calculadoras de riesgo de aborto espontáneo",
+      "Q1": "1. ¿Es precisa una calculadora de riesgo de aborto espontáneo?",
+      "A1": "La precisión depende de la investigación, los datos poblacionales, las variables y la metodología estadística que utilice la calculadora. Puede ofrecer una estimación educativa, pero no puede predecir con exactitud el resultado de cada embarazo individual.",
+      "Q2": "2. ¿Puedo calcular mi riesgo de aborto espontáneo por semana?",
+      "A2": "Sí. Algunas calculadoras consideran la edad gestacional junto con otras variables, como la edad materna, los antecedentes de embarazo y los hallazgos ecográficos. Una estimación por semana de embarazo no debe tratarse como un porcentaje universal.",
+      "Q3": "3. ¿Disminuye el riesgo de aborto espontáneo después de detectar el latido?",
+      "A3": "En general, confirmar la actividad cardíaca embrionaria es un hallazgo tranquilizador y se asocia con una menor probabilidad posterior de aborto espontáneo. La estimación sigue dependiendo de la edad gestacional, la edad materna y otros factores clínicos.",
+      "Q4": "4. ¿Aumenta la edad materna la probabilidad de aborto espontáneo?",
+      "A4": "Sí. La investigación muestra que la probabilidad de aborto espontáneo suele aumentar con la edad materna, especialmente a partir de mediados de los treinta. Sin embargo, la edad por sí sola no puede determinar el resultado de un embarazo individual.",
+      "Q5": "5. ¿Puede una calculadora de aborto espontáneo detectar un aborto espontáneo diferido?",
+      "A5": "No. Un aborto espontáneo diferido se diagnostica mediante valoración clínica y criterios ecográficos. Una calculadora en línea no puede determinar si el desarrollo embrionario o fetal se ha detenido.",
+      "Q6": "6. ¿Puede el sangrado al principio del embarazo significar un aborto espontáneo?",
+      "A6": "El sangrado puede deberse a distintas causas y no siempre significa que se haya producido un aborto espontáneo. Sin embargo, el sangrado durante el embarazo debe comentarse con un profesional de la salud, sobre todo si va acompañado de dolor.",
+      "Q7": "7. ¿Un aborto espontáneo previo significa que volveré a tener otro?",
+      "A7": "No. Muchas personas que sufren un aborto espontáneo tienen después un embarazo sano. Los antecedentes de embarazos previos pueden influir en el riesgo estadístico, pero no determinan el resultado de un embarazo futuro.",
+      "Q8": "8. ¿Cuál es la diferencia entre riesgo de aborto espontáneo y odds (momios) de aborto espontáneo?",
+      "A8": "El riesgo o probabilidad describe la posibilidad de que ocurra un suceso. Los odds (momios) comparan la probabilidad de que el suceso ocurra con la de que no ocurra. Los términos están relacionados, pero no son matemáticamente idénticos.",
+      "Q9": "9. ¿Es lo mismo una calculadora de viabilidad del embarazo que una calculadora de riesgo de aborto espontáneo?",
+      "A9": "No necesariamente. Una valoración de la viabilidad del embarazo se centra en si el embarazo se está desarrollando y cumple los criterios clínicos en el momento de la exploración. Una calculadora de riesgo de aborto espontáneo estima una probabilidad estadística a partir de factores seleccionados.",
+      "Q10": "10. ¿Debo fiarme de una calculadora en lugar de una ecografía?",
+      "A10": "No. Una calculadora no puede sustituir a una ecografía ni a una exploración médica. Si tienes dudas sobre tu embarazo, habla con tu profesional de la salud."
+    },
+    "FINAL_THOUGHTS": {
+      "TITLE": "Reflexiones finales: entender el riesgo del embarazo con mejor información",
+      "P1": "El riesgo del embarazo depende de varios factores y no hay dos embarazos exactamente iguales. La edad materna, la edad gestacional, los antecedentes de embarazo, los hallazgos ecográficos y ciertas afecciones médicas pueden contribuir al cuadro clínico general.",
+      "P2": "Una calculadora de riesgo de aborto espontáneo puede ayudar a reunir estos datos y a explicar cómo se relacionan con las estimaciones estadísticas de pérdida del embarazo. Sin embargo, su propósito debe ser mejorar la comprensión, no crear miedo innecesario ni sustituir la atención médica profesional.",
+      "P3_BEFORE_LINK": "Si buscas una forma educativa de explorar estos factores, prueba la",
+      "P3_LINK": "calculadora de riesgo de aborto espontáneo de PregnancyCare",
+      "P3_AFTER_LINK": "Usa el resultado como punto de partida para conversaciones informadas con tu profesional de la salud.",
+      "P4": "Todo embarazo merece una atención adecuada, paciencia y atención individualizada."
+    },
+    "REFERENCES": {
+      "TITLE": "Investigación médica y referencias",
+      "REF1": "Magnus MC, et al. Role of maternal age and pregnancy history in risk of miscarriage: prospective register based study. BMJ. 2019;364:l869.",
+      "REF1_LINK": "Leer la investigación",
+      "REF2": "Royal College of Obstetricians and Gynaecologists. Recurrent Miscarriage: Patient Information.",
+      "REF2_LINK": "Leer la guía",
+      "REF3": "Royal College of Obstetricians and Gynaecologists. Early Miscarriage: Patient Information.",
+      "REF3_LINK": "Leer la guía",
+      "REF4": "NHS. Miscarriage: Symptoms, Causes, Diagnosis and Treatment.",
+      "REF4_LINK": "Leer la guía del NHS"
+    },
+    "MEDICAL_DISCLAIMER": {
+      "TITLE": "Aviso médico",
+      "TEXT": "Este artículo y la calculadora de riesgo de aborto espontáneo de PregnancyCare tienen fines exclusivamente educativos e informativos. Las estimaciones de riesgo son resultados estadísticos y no constituyen diagnósticos médicos, predicciones clínicas individualizadas ni garantías del resultado del embarazo. No deben sustituir la consulta con un profesional de la salud cualificado, la valoración ecográfica ni otras pruebas médicas recomendadas. Busca siempre asesoramiento médico profesional sobre los síntomas y las dudas relacionadas con el embarazo."
+    }
+  },
   "NAVBAR": {
     "HOME": "Inicio",
     "ABOUT": "Quiénes somos",

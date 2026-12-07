@@ -2,6 +2,8 @@
 /miscarriage-calculator
 /contactus
 /blogs/
+/blogs/how-does-a-miscarriage-risk-calculator-work
+/blogs/miscarriage-risk-calculator-understanding-your-pregnancy
 /aboutus
 /privacy-policy
 /faqs

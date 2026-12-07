@@ -32,6 +32,12 @@ const createPageRoutes = (): Routes => [
         .then(m => m.HowtouseComponent)
   },
   {
+    path: 'blogs/miscarriage-risk-calculator-understanding-your-pregnancy',
+    loadComponent: () =>
+      import('./Components/blog/miscarriage-risk-calculator/miscarriage-risk-calculator.component')
+        .then(m => m.MiscarriageRiskCalculatorComponent)
+  },
+  {
     path: 'privacy-policy',
     loadComponent: () =>
       import('./Components/privacy-policy/privacy-policy.component')

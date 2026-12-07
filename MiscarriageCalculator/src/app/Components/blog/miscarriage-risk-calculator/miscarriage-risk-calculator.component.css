@@ -1,0 +1,139 @@
+/* Miscarriage risk article: layout, image and typography fixes */
+
+.miscarriage-risk-article {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 800px;          /* comfortable reading width */
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); /* ~17px mobile to ~19px desktop */
+  line-height: 1.75;
+  color: #2b2b3a;
+  overflow-wrap: anywhere;   /* long words and links never push the page wider */
+}
+
+.miscarriage-risk-article *,
+.miscarriage-risk-article *::before,
+.miscarriage-risk-article *::after {
+  box-sizing: inherit;
+}
+
+/* ---- Image: stays inside the blog column ---- */
+.miscarriage-risk-article .blog-figure {
+  margin: 28px 0 36px;
+  padding: 0;
+}
+
+.miscarriage-risk-article .blog-figure img {
+  display: block;
+  width: 100%;       /* fill the column, never wider */
+  max-width: 100%;
+  height: auto;      /* overrides the height="675" attribute, keeps the aspect ratio */
+  border-radius: 16px;
+}
+
+.miscarriage-risk-article .blog-figure figcaption {
+  margin-top: 12px;
+  font-size: 0.9em;
+  line-height: 1.5;
+  color: #5f6277;
+  text-align: center;
+}
+
+/* ---- Headings ---- */
+.miscarriage-risk-article h1 {
+  font-size: clamp(1.9rem, 1.4rem + 2.2vw, 2.6rem);
+  line-height: 1.25;
+  margin: 0 0 16px;
+}
+
+.miscarriage-risk-article h2 {
+  font-size: clamp(1.5rem, 1.25rem + 1.2vw, 1.95rem);
+  line-height: 1.3;
+  margin: 2.2em 0 0.6em;
+}
+
+.miscarriage-risk-article h3 {
+  font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
+  line-height: 1.4;
+  margin: 1.6em 0 0.4em;
+}
+
+/* ---- Body text ---- */
+.miscarriage-risk-article p {
+  margin: 0 0 1.1em;
+}
+
+.miscarriage-risk-article .blog-intro {
+  font-size: 1.1em;
+  color: #3d3f55;
+}
+
+.miscarriage-risk-article ul,
+.miscarriage-risk-article ol {
+  margin: 0 0 1.2em;
+  padding-inline-start: 1.4em;   /* works for LTR and RTL */
+}
+
+.miscarriage-risk-article li {
+  margin-bottom: 0.6em;
+}
+
+.miscarriage-risk-article a {
+  color: #c2415d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- FAQ ---- */
+.miscarriage-risk-article .faq-item {
+  margin-bottom: 1.4em;
+}
+
+.miscarriage-risk-article .faq-item h3 {
+  margin-top: 0;
+}
+
+/* ---- References and disclaimer ---- */
+.miscarriage-risk-article .blog-references {
+  font-size: 0.95em;
+}
+
+.miscarriage-risk-article .medical-disclaimer {
+  margin-top: 2.5em;
+  padding: 20px 22px;
+  background: #fdf2f4;
+  border-inline-start: 4px solid #c2415d;   /* flips side automatically in RTL */
+  border-radius: 12px;
+  font-size: 0.95em;
+}
+
+.miscarriage-risk-article .medical-disclaimer h2 {
+  margin-top: 0;
+  font-size: 1.2em;
+}
+
+/* ---- Arabic and Urdu: readable fonts and slightly more line height ---- */
+:lang(ar) .miscarriage-risk-article {
+  font-family: "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
+  line-height: 1.95;
+}
+
+:lang(ur) .miscarriage-risk-article {
+  font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Jameel Noori Nastaleeq", serif;
+  line-height: 2.3;   /* Nastaliq needs extra vertical space */
+}
+
+[dir="rtl"] .miscarriage-risk-article {
+  text-align: start;
+}
+
+/* ---- Small screens ---- */
+@media (max-width: 480px) {
+  .miscarriage-risk-article {
+    padding: 16px 14px 40px;
+  }
+  .miscarriage-risk-article .blog-figure img {
+    border-radius: 12px;
+  }
+}

@@ -1,4 +1,314 @@
 {
+    "SEO": {
+    "HOME": {
+      "TITLE": "Free Miscarriage Risk Calculator | PregnancyCare",
+      "DESCRIPTION": "Estimate pregnancy loss risk using maternal age, gestational age, ultrasound findings, pregnancy history and selected clinical factors. Explore an educational statistical estimate.",
+      "PAGE_NAME": "Miscarriage Risk Calculator",
+      "PAGE_DESCRIPTION": "PregnancyCare provides an educational statistical estimate of pregnancy loss risk using selected pregnancy information, medical history and clinical findings."
+    },
+    "ABOUT": {
+      "TITLE": "About Us | PregnancyCare",
+      "DESCRIPTION": "Learn about PregnancyCare, our mission to make pregnancy health information accessible and our educational Miscarriage Risk Calculator.",
+      "PAGE_NAME": "About PregnancyCare",
+      "PAGE_DESCRIPTION": "Learn about the PregnancyCare platform, its purpose, educational approach and the team behind the website."
+    },
+    "CONTACT": {
+      "TITLE": "Contact Us | PregnancyCare",
+      "DESCRIPTION": "Contact PregnancyCare for questions, website feedback, technical assistance or inquiries about our educational pregnancy risk calculator.",
+      "PAGE_NAME": "Contact PregnancyCare",
+      "PAGE_DESCRIPTION": "Contact the PregnancyCare team for general inquiries, feedback and technical support."
+    },
+    "BLOG_ARTICLE": {
+      "TITLE": "How Does a Miscarriage Risk Calculator Work? | PregnancyCare",
+      "DESCRIPTION": "Discover how a miscarriage risk calculator estimates pregnancy loss risk using maternal age, gestational age, ultrasound findings, pregnancy history and statistical methods.",
+      "PAGE_NAME": "How Does a Miscarriage Risk Calculator Work?",
+      "PAGE_DESCRIPTION": "An educational explanation of how statistical models combine maternal age, gestational age, pregnancy history and clinical findings to estimate pregnancy loss risk.",
+      "ARTICLE_SECTION": "Pregnancy Health",
+      "KEYWORDS": "miscarriage risk calculator, pregnancy risk estimation, pregnancy loss statistics, gestational age, ultrasound findings",
+      "HOME": "Home",
+      "BREADCRUMB_BLOGS": "Blogs"
+    },
+    "FAQS": {
+      "TITLE": "Frequently Asked Questions | PregnancyCare",
+      "DESCRIPTION": "Find answers to common questions about miscarriage risk estimates, calculator features, pregnancy information and the limitations of statistical predictions.",
+      "PAGE_NAME": "Frequently Asked Questions",
+      "PAGE_DESCRIPTION": "Answers to common questions about the PregnancyCare Miscarriage Risk Calculator, its estimates and its educational purpose."
+    },
+    "HELP": {
+      "TITLE": "Help and User Guide | PregnancyCare",
+      "DESCRIPTION": "Learn how to use the PregnancyCare Miscarriage Risk Calculator, understand its inputs and interpret your estimated pregnancy risk.",
+      "PAGE_NAME": "PregnancyCare Help Center",
+      "PAGE_DESCRIPTION": "Instructions and guidance for using the PregnancyCare calculator and understanding its results."
+    },
+    "PRIVACY": {
+      "TITLE": "Privacy Policy | PregnancyCare",
+      "DESCRIPTION": "Read the PregnancyCare Privacy Policy to understand how website information is handled and how user privacy is addressed.",
+      "PAGE_NAME": "Privacy Policy",
+      "PAGE_DESCRIPTION": "The PregnancyCare Privacy Policy explains the website's approach to information handling and user privacy."
+    },
+    "TERMS": {
+      "TITLE": "Terms and Conditions | PregnancyCare",
+      "DESCRIPTION": "Review the terms and conditions governing your access to and use of the PregnancyCare website and its educational tools.",
+      "PAGE_NAME": "Terms and Conditions",
+      "PAGE_DESCRIPTION": "The terms and conditions explain the rules and limitations applicable to using the PregnancyCare website."
+    },
+    "DISCLAIMER": {
+      "TITLE": "Medical Disclaimer | PregnancyCare",
+      "DESCRIPTION": "Understand the medical and statistical limitations of the PregnancyCare Miscarriage Risk Calculator. Its estimates are educational and are not a medical diagnosis.",
+      "PAGE_NAME": "Medical Disclaimer",
+      "PAGE_DESCRIPTION": "Important information about the educational nature, statistical limitations and appropriate use of the PregnancyCare calculator."
+    },
+    "BLOG_MISCARRIAGE": {
+  "TITLE": "Miscarriage Risk Calculator: Risk by Week, Age & Ultrasound",
+  "DESCRIPTION": "Learn how a miscarriage risk calculator estimates pregnancy loss risk using maternal age, gestational week, heartbeat, ultrasound findings and pregnancy history.",
+  "PAGE_NAME": "Miscarriage Risk Calculator Guide",
+  "PAGE_DESCRIPTION": "An educational guide explaining how miscarriage risk is assessed by pregnancy week, maternal age, fetal heartbeat, ultrasound findings and pregnancy history.",
+  "TOPIC_NAME": "Miscarriage",
+  "BREADCRUMB_HOME": "Home",
+  "BREADCRUMB_BLOG": "Blog",
+  "BREADCRUMB_PAGE": "Miscarriage Risk Calculator"
+    }
+  },
+  "MIS_CARRIAGE_ARTICLE": {
+    "TITLE": "Miscarriage Risk Calculator: Understand Your Pregnancy Loss Risk by Week, Age, and Ultrasound Findings",
+    "INTRO": "Pregnancy can bring excitement, hope, and sometimes a great deal of uncertainty. During the early weeks, it is natural to wonder whether everything is progressing normally and what factors might affect the chances of miscarriage. A miscarriage risk calculator can help organize important pregnancy details, including maternal age, gestational age, previous pregnancy history, and ultrasound findings, into an understandable statistical estimate. In this guide, we explain how miscarriage risk is assessed, how it can change throughout pregnancy, and what a calculated percentage really means.",
+    "HERO_IMAGE_ALT": "Pregnant woman reviewing pregnancy information on a tablet",
+    "HERO_CAPTION": "Understanding pregnancy information can help expectant parents have more informed conversations with their healthcare providers.",
+    "WHAT_IS": {
+      "TITLE": "What Is a Miscarriage Risk Calculator?",
+      "P1": "A miscarriage risk calculator is an online statistical tool designed to estimate the likelihood of pregnancy loss based on selected maternal, pregnancy, and medical factors. Depending on the calculator, these factors may include the pregnant person's age, current pregnancy week, previous miscarriages, ultrasound findings, fetal heartbeat status, and relevant health conditions.",
+      "P2": "Rather than considering every pregnancy to have the same level of risk, a miscarriage probability calculator combines several pieces of information to produce an estimate that is more relevant to the details entered.",
+      "P3": "For example, two people at the same gestational age may have different estimated risks because their ages, pregnancy histories, or ultrasound findings are different. This is why looking at several factors together can provide more context than relying on a single general statistic.",
+      "P4": "It is important to understand that a miscarriage calculator does not diagnose a miscarriage or determine whether an individual pregnancy will continue. It provides a statistical estimate based on the information and assumptions used by its underlying model."
+    },
+    "HOW_IT_WORKS": {
+      "TITLE": "How Does a Miscarriage Risk Calculator Work?",
+      "P1": "A miscarriage risk calculator generally works by combining information from medical research and statistical models. The exact calculation depends on the methodology used by each tool.",
+      "P2": "A more comprehensive calculator may consider the following information:",
+      "AGE": {
+        "TITLE": "1. Maternal age",
+        "TEXT": "Maternal age is an important factor in miscarriage research. The likelihood of pregnancy loss generally increases with age, particularly as egg quality and the probability of chromosomal abnormalities change over time."
+      },
+      "GESTATIONAL_AGE": {
+        "TITLE": "2. Gestational age",
+        "TEXT": "The current stage of pregnancy matters because the probability of pregnancy loss is not constant from conception to the end of the first trimester. Risk estimates are influenced by how far the pregnancy has progressed and what has been established through clinical assessment."
+      },
+      "PREGNANCY_HISTORY": {
+        "TITLE": "3. Previous pregnancy history",
+        "TEXT": "A history of previous miscarriages may influence statistical estimates. The number of previous losses, previous live births, and other pregnancy outcomes can provide additional information about pregnancy history."
+      },
+      "HEARTBEAT": {
+        "TITLE": "4. Fetal heartbeat status",
+        "TEXT": "An ultrasound that confirms embryonic cardiac activity provides important information about an early pregnancy. The gestational age at which the heartbeat is detected also matters when interpreting the findings."
+      },
+      "ULTRASOUND": {
+        "TITLE": "5. Ultrasound measurements",
+        "TEXT": "Ultrasound findings can include crown-rump length (CRL), mean sac diameter (MSD), yolk sac appearance, and the presence of a subchorionic haematoma. These findings must be interpreted in relation to gestational age and the complete clinical picture."
+      },
+      "MEDICAL_LIFESTYLE": {
+        "TITLE": "6. Medical and lifestyle factors",
+        "TEXT": "Certain medical conditions, including poorly controlled diabetes, thyroid disorders, and antiphospholipid syndrome, may be relevant to pregnancy risk. Smoking, alcohol consumption, and other lifestyle factors can also be considered in appropriate clinical contexts."
+      },
+      "P3": "The important point is that no single factor tells the whole story. A statistical model combines relevant information to produce an overall estimate."
+    },
+    "RISK_BY_WEEK": {
+      "TITLE": "Miscarriage Risk by Pregnancy Week: Does the Risk Change Over Time?",
+      "P1": "One of the most common questions during early pregnancy is whether the chance of miscarriage becomes lower as each week passes.",
+      "P2": "In general, miscarriage risk changes throughout pregnancy. Many early pregnancy losses occur during the first trimester, and the likelihood of pregnancy loss generally decreases as a pregnancy progresses and reassuring clinical findings are established.",
+      "P3": "However, there is no single miscarriage percentage that applies to everyone at a particular pregnancy week. Age, pregnancy history, ultrasound findings, and the population studied all influence published estimates.",
+      "WEEKS_4_5": {
+        "TITLE": "Miscarriage risk during weeks 4–5",
+        "TEXT": "These are very early stages of pregnancy. An ultrasound may not yet show all the structures expected later in the first trimester. Depending on the timing of ovulation and implantation, it may simply be too early to draw conclusions from an early scan."
+      },
+      "WEEKS_6_7": {
+        "TITLE": "Miscarriage risk during weeks 6–7",
+        "TEXT": "During this period, an ultrasound may provide more information about the gestational sac, yolk sac, embryo, and cardiac activity. However, findings depend on the actual developmental stage, scan type, and measurement accuracy."
+      },
+      "WEEKS_8_10": {
+        "TITLE": "Miscarriage risk during weeks 8–10",
+        "TEXT": "As pregnancy progresses, ultrasound findings can provide additional reassurance when development is appropriate and cardiac activity is present. Risk estimates should still account for maternal age and pregnancy history rather than relying on gestational age alone."
+      },
+      "WEEKS_11_12": {
+        "TITLE": "Miscarriage risk during weeks 11–12 and beyond",
+        "TEXT": "By the end of the first trimester, the probability of miscarriage is generally lower than it was in the earliest weeks. Nevertheless, no gestational week guarantees that complications cannot occur."
+      },
+      "P4": "This is why a miscarriage calculator by week should be understood as an estimate based on several variables, not a fixed countdown or a guarantee of pregnancy outcome."
+    },
+    "MATERNAL_AGE": {
+      "TITLE": "How Does Maternal Age Affect Miscarriage Probability?",
+      "P1": "Maternal age is one of the best-established factors associated with miscarriage risk. Research suggests that the likelihood of pregnancy loss is relatively low in younger adult age groups and increases as maternal age rises.",
+      "P2": "One large Norwegian register-based study published in the BMJ in 2019 examined 421,201 pregnancies. It found that miscarriage risk was lowest among women aged 25–29, at approximately 10%, and increased substantially in older age groups.",
+      "P3": "This relationship is partly associated with age-related changes in egg quality and an increased probability of chromosomal abnormalities in embryos.",
+      "P4": "However, age is only one part of the picture. Many people in their late thirties and forties have successful pregnancies. A population-level statistic should never be interpreted as a prediction of an individual's outcome.",
+      "AGE_ALONE": {
+        "TITLE": "Why age alone is not enough",
+        "P1": "Consider two hypothetical pregnancies involving people of the same age. One may have a confirmed heartbeat and reassuring ultrasound findings, while the other may be at an earlier stage without a completed ultrasound assessment.",
+        "P2": "Their clinical circumstances are different. A calculator that considers pregnancy stage and ultrasound findings alongside age can provide more context than an age-only estimate."
+      }
+    },
+    "FETAL_HEARTBEAT": {
+      "TITLE": "Does Detecting a Fetal Heartbeat Reduce Miscarriage Risk?",
+      "P1": "Seeing cardiac activity on an early pregnancy ultrasound can be an important and reassuring milestone. It confirms that embryonic cardiac activity is visible at the time of the examination.",
+      "P2": "For many pregnancies, the estimated likelihood of subsequent miscarriage decreases after a heartbeat has been confirmed. The exact estimate depends on gestational age, maternal age, previous pregnancy history, and other clinical findings.",
+      "TIMING": {
+        "TITLE": "Why the timing of the heartbeat matters",
+        "P1": "Cardiac activity is generally assessed in relation to the embryo's developmental stage. A scan performed very early may not show the same findings as one performed several days later.",
+        "P2": "This is why healthcare professionals interpret an ultrasound using the complete examination rather than relying on one isolated measurement."
+      },
+      "NOT_DETECTED": {
+        "TITLE": "What if the heartbeat is not detected?",
+        "P1": "Not detecting a heartbeat on an early scan does not automatically confirm a miscarriage. Incorrect pregnancy dating, a very early examination, and technical limitations can all affect what is visible.",
+        "P2": "Healthcare professionals use established ultrasound criteria and, when necessary, repeat examinations to determine whether a pregnancy is developing normally.",
+        "P3": "If an ultrasound report is uncertain, discuss the findings and recommended follow-up with your healthcare provider rather than relying on an online risk percentage."
+      }
+    },
+    "ULTRASOUND_FINDINGS": {
+      "TITLE": "How Do Ultrasound Findings Influence Miscarriage Risk?",
+      "P1": "Ultrasound provides information about early pregnancy development that cannot be obtained from gestational age alone.",
+      "CRL": {
+        "TITLE": "Crown-rump length (CRL)",
+        "TEXT": "Crown-rump length measures the embryo from the top of the head to the bottom of the body. It helps assess embryonic size and estimate gestational age during early pregnancy."
+      },
+      "MSD": {
+        "TITLE": "Mean sac diameter (MSD)",
+        "TEXT": "Mean sac diameter is an ultrasound measurement based on the gestational sac. It can help assess early pregnancy development, particularly before the embryo is clearly measurable."
+      },
+      "YOLK_SAC": {
+        "TITLE": "Yolk sac",
+        "TEXT": "The yolk sac is an early pregnancy structure that can be seen within the gestational sac. Its appearance and size may provide additional information during an ultrasound assessment."
+      },
+      "SUBCHORIONIC_HEMATOMA": {
+        "TITLE": "Subchorionic haematoma",
+        "TEXT": "A subchorionic haematoma is an area of bleeding between the pregnancy membranes and the uterine wall. Its clinical significance varies depending on factors such as size, location, symptoms, and the stage of pregnancy."
+      },
+      "P2": "Ultrasound findings should always be considered together. A single measurement or finding should not be used in isolation to diagnose pregnancy loss."
+    },
+    "PREVIOUS_MISCARRIAGES": {
+      "TITLE": "Can Previous Miscarriages Affect the Risk of Another Miscarriage?",
+      "P1": "Previous pregnancy outcomes are another important part of pregnancy history.",
+      "P2": "Research has found an association between previous miscarriage and the probability of miscarriage in a subsequent pregnancy. The degree of association generally increases with the number of previous losses.",
+      "P3": "A 2019 BMJ study found that the age-adjusted odds of miscarriage increased after one, two, and three consecutive previous miscarriages.",
+      "P4": "However, having experienced one or even two miscarriages does not mean that another loss is inevitable. The Royal College of Obstetricians and Gynaecologists explains that most miscarriages are isolated events and that there is a good chance of a healthy pregnancy in the future.",
+      "P5": "People who have experienced recurrent pregnancy loss may benefit from a medical evaluation to identify possible contributing conditions and discuss appropriate care."
+    },
+    "OTHER_FACTORS": {
+      "TITLE": "Other Factors That May Be Associated With Miscarriage Risk",
+      "P1": "Apart from age, pregnancy stage, and ultrasound findings, several other factors may be relevant when assessing pregnancy history.",
+      "THYROID": "Thyroid disorders: Some thyroid abnormalities may be associated with increased pregnancy complications.",
+      "DIABETES": "Diabetes: Poorly controlled diabetes can increase pregnancy risks.",
+      "APS": "Antiphospholipid syndrome: This autoimmune condition can be associated with recurrent pregnancy loss.",
+      "UTERINE": "Uterine abnormalities: Certain structural differences in the uterus may affect pregnancy outcomes.",
+      "SMOKING": "Smoking: Smoking is associated with an increased likelihood of pregnancy complications.",
+      "ALCOHOL": "Alcohol consumption: Alcohol should be avoided during pregnancy.",
+      "PREVIOUS_COMPLICATIONS": "Previous pregnancy complications: Previous pregnancy outcomes may provide useful clinical context.",
+      "ASSISTED_REPRODUCTION": "Assisted reproduction: IVF, ICSI, donor eggs, and genetic testing of embryos can influence how pregnancy history and available evidence are interpreted.",
+      "P2": "These factors do not all have the same level of scientific evidence, and their importance varies between individuals. Some conditions are treatable, so discussing relevant medical history with a healthcare professional is important."
+    },
+    "HOW_TO_CALCULATE": {
+      "TITLE": "How to Calculate Your Miscarriage Risk",
+      "P1": "If you want to understand how different pregnancy factors may relate to miscarriage probability, you can use an online miscarriage risk calculator.",
+      "P2": "PregnancyCare's Miscarriage Risk Calculator is designed to bring together selected pregnancy details and medical history to produce an educational statistical estimate.",
+      "STEP_1": {
+        "TITLE": "Step 1: Enter your pregnancy details",
+        "TEXT": "Start with your maternal age and current gestational age. Enter your pregnancy week and additional details as requested."
+      },
+      "STEP_2": {
+        "TITLE": "Step 2: Add ultrasound information",
+        "TEXT": "If available, enter relevant ultrasound findings such as heartbeat status, crown-rump length, mean sac diameter, yolk sac information, and other scan findings."
+      },
+      "STEP_3": {
+        "TITLE": "Step 3: Provide your pregnancy history",
+        "TEXT": "Include previous miscarriages, live births, stillbirth history, and other relevant pregnancy information."
+      },
+      "STEP_4": {
+        "TITLE": "Step 4: Include relevant medical factors",
+        "TEXT": "Depending on the calculator mode, you may be able to provide information about thyroid disorders, diabetes, antiphospholipid syndrome, lifestyle factors, and assisted conception."
+      },
+      "STEP_5": {
+        "TITLE": "Step 5: Review your estimate",
+        "TEXT": "After entering the required information, review the estimated risk percentage and its accompanying explanation. Remember that the result is a model-based estimate, not a clinical diagnosis."
+      },
+      "EXPLORE_LABEL": "Explore the tool:",
+      "EXPLORE_LINK": "Use the PregnancyCare Miscarriage Risk Calculator",
+      "EXPLORE_DESCRIPTION": "to explore how selected pregnancy and medical factors contribute to an educational risk estimate."
+    },
+    "UNDERSTAND_PERCENTAGE": {
+      "TITLE": "How to Understand Your Miscarriage Risk Percentage",
+      "P1": "One of the most important things to understand when using a miscarriage odds calculator is the difference between probability and certainty.",
+      "P2": "Suppose a hypothetical statistical estimate shows a 10% risk of pregnancy loss within the outcome period defined by the model.",
+      "P3": "This does not mean that pregnancy loss is expected to happen. It means that the model estimates a 10% probability for the defined outcome, with a corresponding 90% probability of not experiencing that outcome during the same period.",
+      "P4": "The estimate is not a guarantee. It is based on the model's data, assumptions, and the accuracy of the information entered.",
+      "LOWER_RISK": {
+        "TITLE": "What does a lower estimated risk mean?",
+        "TEXT": "A lower estimate indicates that the factors entered into the calculator are associated with a lower statistical probability of pregnancy loss according to its model. It does not mean that complications are impossible."
+      },
+      "HIGHER_RISK": {
+        "TITLE": "What does a higher estimated risk mean?",
+        "TEXT": "A higher estimate indicates that the entered factors are associated with a higher statistical probability. It does not establish that a miscarriage is occurring or will occur."
+      },
+      "P5": "If you have concerning symptoms or an abnormal ultrasound result, medical assessment is more important than the calculator's numerical category."
+    },
+    "PREDICTION": {
+      "TITLE": "Can a Miscarriage Risk Calculator Predict a Miscarriage?",
+      "P1": "No online calculator can predict an individual pregnancy outcome with complete accuracy.",
+      "P2": "Statistical models use patterns observed in groups of pregnancies to estimate probabilities. Even a model that considers multiple factors cannot account for every biological difference, clinical development, or unexpected complication.",
+      "P3": "A calculator should therefore be viewed as an educational resource that helps explain relevant factors, rather than a substitute for ultrasound examinations, blood tests, or professional medical advice."
+    },
+    "WHEN_TO_CONTACT": {
+      "TITLE": "When Should You Contact a Healthcare Professional?",
+      "P1": "Do not use a miscarriage calculator to decide whether bleeding or pain requires medical attention.",
+      "P2": "Contact your healthcare provider promptly if you experience vaginal bleeding, persistent abdominal pain, unusual discharge, or symptoms that concern you during pregnancy.",
+      "P3": "Seek emergency medical care if you experience heavy bleeding, severe abdominal pain, shoulder-tip pain, fainting, or significant dizziness. These symptoms can sometimes indicate an urgent pregnancy complication, including an ectopic pregnancy.",
+      "P4": "If you have already experienced pregnancy loss, recurrent miscarriage, or an uncertain ultrasound result, your healthcare team can explain the appropriate investigations and follow-up."
+    },
+    "FAQ": {
+      "TITLE": "Frequently Asked Questions About Miscarriage Risk Calculators",
+      "Q1": "1. Is a miscarriage risk calculator accurate?",
+      "A1": "Accuracy depends on the research, population data, variables, and statistical methodology used by the calculator. It can provide an educational estimate but cannot accurately predict every individual pregnancy outcome.",
+      "Q2": "2. Can I calculate my miscarriage risk by week?",
+      "A2": "Yes. Some calculators consider gestational age alongside other variables such as maternal age, pregnancy history, and ultrasound findings. A pregnancy-week estimate should not be treated as a universal percentage.",
+      "Q3": "3. Does miscarriage risk decrease after a heartbeat is detected?",
+      "A3": "In general, confirming embryonic cardiac activity is a reassuring finding and is associated with a lower subsequent miscarriage probability. The estimate still depends on gestational age, maternal age, and other clinical factors.",
+      "Q4": "4. Does maternal age increase miscarriage probability?",
+      "A4": "Yes. Research shows that miscarriage probability generally increases with maternal age, especially after the mid-thirties. However, age alone cannot determine the outcome of an individual pregnancy.",
+      "Q5": "5. Can a miscarriage calculator detect a missed miscarriage?",
+      "A5": "No. A missed miscarriage is diagnosed through clinical assessment and ultrasound criteria. An online calculator cannot determine whether embryonic or fetal development has stopped.",
+      "Q6": "6. Can bleeding during early pregnancy mean miscarriage?",
+      "A6": "Bleeding can occur for different reasons and does not always mean that a miscarriage has happened. However, bleeding during pregnancy should be discussed with a healthcare professional, particularly if it is accompanied by pain.",
+      "Q7": "7. Does a previous miscarriage mean I will miscarry again?",
+      "A7": "No. Many people who experience one miscarriage go on to have a healthy pregnancy. Previous pregnancy history can influence statistical risk, but it does not determine the outcome of a future pregnancy.",
+      "Q8": "8. What is the difference between miscarriage risk and miscarriage odds?",
+      "A8": "Risk or probability describes the chance of an event occurring. Odds compare the probability of the event occurring with the probability of it not occurring. The terms are related but are not mathematically identical.",
+      "Q9": "9. Is a pregnancy viability calculator the same as a miscarriage risk calculator?",
+      "A9": "Not necessarily. A pregnancy viability assessment focuses on whether a pregnancy is developing and meeting clinical criteria at the time of examination. A miscarriage risk calculator estimates a statistical probability based on selected factors.",
+      "Q10": "10. Should I rely on a calculator instead of an ultrasound?",
+      "A10": "No. A calculator cannot replace an ultrasound or a medical examination. If you have concerns about your pregnancy, speak with your healthcare provider."
+    },
+    "FINAL_THOUGHTS": {
+      "TITLE": "Final Thoughts: Understanding Pregnancy Risk With Better Information",
+      "P1": "Pregnancy risk is influenced by several factors, and no two pregnancies are exactly alike. Maternal age, gestational age, pregnancy history, ultrasound findings, and certain medical conditions can all contribute to the overall clinical picture.",
+      "P2": "A miscarriage risk calculator can help bring these details together and explain how they relate to statistical pregnancy-loss estimates. However, its purpose should be to improve understanding, not create unnecessary fear or replace professional medical care.",
+      "P3_BEFORE_LINK": "If you are looking for an educational way to explore these factors, try the",
+      "P3_LINK": "PregnancyCare Miscarriage Risk Calculator",
+      "P3_AFTER_LINK": "Use the result as a starting point for informed conversations with your healthcare provider.",
+      "P4": "Every pregnancy deserves appropriate care, patience, and individual attention."
+    },
+    "REFERENCES": {
+      "TITLE": "Medical Research and References",
+      "REF1": "Magnus MC, et al. Role of maternal age and pregnancy history in risk of miscarriage: prospective register based study. BMJ. 2019;364:l869.",
+      "REF1_LINK": "Read the research",
+      "REF2": "Royal College of Obstetricians and Gynaecologists. Recurrent Miscarriage: Patient Information.",
+      "REF2_LINK": "Read the guidance",
+      "REF3": "Royal College of Obstetricians and Gynaecologists. Early Miscarriage: Patient Information.",
+      "REF3_LINK": "Read the guidance",
+      "REF4": "NHS. Miscarriage: Symptoms, Causes, Diagnosis and Treatment.",
+      "REF4_LINK": "Read the NHS guidance"
+    },
+    "MEDICAL_DISCLAIMER": {
+      "TITLE": "Medical Disclaimer",
+      "TEXT": "This article and the PregnancyCare Miscarriage Risk Calculator are intended for educational and informational purposes only. Risk estimates are statistical outputs and are not medical diagnoses, individualized clinical predictions, or guarantees of pregnancy outcome. They should not replace consultation with a qualified healthcare professional, ultrasound assessment, or other recommended medical investigations. Always seek professional medical advice about pregnancy symptoms and concerns."
+    }
+  },
   "NAVBAR": {
     "HOME": "Home",
     "BLOGS": "Blogs",
@@ -769,7 +1079,7 @@
     "BMI_LABEL": "BMI {{value}}"
   },
 
-    "BLOG_METHODOLOGY": {
+  "BLOG_METHODOLOGY": {
     "HEADER_H1_01": "How Does a Miscarriage Risk Calculator Work? Understanding the Mathematics Behind Your Pregnancy Risk Estimate",
     "HEADER_P_01": "Understanding the factors associated with your pregnancy loss can be difficult, particularly during early pregnancy. Our Miscarriage Risk Calculator helps organize relevant pregnancy information, medical history, ultrasound findings and selected lifestyle factors into a statistical estimate of pregnancy loss before 20 weeks.",
     "HEADER_P_02": "But how does such our calculator actually work? How does it transform information such as maternal age, gestational week, fetal heartbeat, previous miscarriages and blood test results into a percentage?",
@@ -1255,7 +1565,7 @@
     "SECTION_15_P_05": "Every pregnancy is different. Use statistical information as a starting point for discussion, and rely on qualified healthcare professionals for decisions about your pregnancy.",
     "IMAGE_ALT": "Illustration explaining how the Miscarriage Risk Calculator works"
   },
-    "BLOGS_PAGE": {
+  "BLOGS_PAGE": {
     "TITLE": "Blogs",
     "PREVIEW_BUTTON": "Preview blog",
     "CARD_DESCRIPTION": "Understanding the factors associated with your pregnancy loss can be difficult, particularly during early pregnancy. Our Miscarriage Risk Calculator helps organize relevant pregnancy information, medical history, ultrasound findings and selected lifestyle factors into a statistical estimate of pregnancy loss before 20 weeks.",

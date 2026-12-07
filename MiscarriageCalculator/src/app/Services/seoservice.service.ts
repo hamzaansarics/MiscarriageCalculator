@@ -1,116 +1,370 @@
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
+
+import { DOCUMENT } from '@angular/common';
+import { Inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { NavigationEnd, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { filter, switchMap } from 'rxjs/operators';
+
+type SupportedLanguage = 'en' | 'hi' | 'ur' | 'ar' | 'es' | 'zh';
+
+interface SeoPage {
+  key: string;
+  translationPrefix: string;
+  canonicalPath: string;
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class SeoserviceService {
 
-  private readonly siteName = 'NearByMe';
-  private readonly defaultImage =
-    'https://nearbyme.site/uploads/app-images/nearbymelogo.webp';
-  private readonly defaultRobots = 'index, follow';
-  private readonly siteOrigin = 'https://nearbyme.site';
+  private readonly siteName = 'PregnancyCare';
 
-  private readonly isBrowser: boolean;
+  private readonly siteOrigin = 'https://pregnancycare.online';
+  private readonly origin = 'https://pregnancycare.online';
+  private readonly defaultImage ='https://pregnancycare.online/uploads/app-images/pregnancycare.webp';
+
+  private readonly languages: {
+    code: SupportedLanguage;
+    hreflang: string;
+  }[] = [
+    { code: 'en', hreflang: 'en' },
+    { code: 'hi', hreflang: 'hi' },
+    { code: 'ur', hreflang: 'ur' },
+    { code: 'ar', hreflang: 'ar' },
+    { code: 'es', hreflang: 'es' },
+    { code: 'zh', hreflang: 'zh-Hans' }
+  ];
 
   constructor(
+    private readonly router: Router,
+    private readonly translate: TranslateService,
     private readonly title: Title,
     private readonly meta: Meta,
-    @Inject(PLATFORM_ID) private readonly platformId: object,
     @Inject(DOCUMENT) private readonly document: Document
   ) {
-    this.isBrowser = isPlatformBrowser(this.platformId);
+    // Apply SEO immediately and whenever the route changes.
+    this.updateSeo(this.router.url);
+
+    this.router.events
+      .pipe(
+        filter(event => event instanceof NavigationEnd)
+      )
+      .subscribe((event: NavigationEnd) => {
+        this.updateSeo(event.urlAfterRedirects);
+      });
   }
 
-  /**
-   * Set SEO metadata for the current Angular route.
-   * Safe for both Angular SSR and browser execution.
-   */
   setMeta(
-    titleText: string,
-    descriptionText: string,
-    imageUrl?: string,
-    keywords?: string | string[] | { keyword: string }[],
-    url?: string,
-    robots: string = this.defaultRobots
-  ): void {
+  titleText: string,
+  descriptionText: string,
+  imageUrl?: string,
+  keywords?: string,
+  url?: string,
+  robots: string = 'index, follow'
+): void {
+  this.title.setTitle(titleText);
 
-    const pageTitle = titleText?.trim() || this.siteName;
-    const description = descriptionText?.trim() || '';
+  this.meta.updateTag({
+    name: 'description',
+    content: descriptionText
+  });
 
-    const canonicalUrl = this.getAbsoluteUrl(
-      url || this.getCurrentUrl()
-    );
+  this.meta.updateTag({
+    name: 'robots',
+    content: robots
+  });
 
-    const absoluteImageUrl = this.getAbsoluteUrl(
-      imageUrl || this.defaultImage
-    );
+  this.meta.updateTag({
+    name: 'author',
+    content: 'PregnancyCare'
+  });
 
-    // Page title
-    this.title.setTitle(pageTitle);
-
-    // Standard SEO metadata
-    this.updateNameTag('description', description);
-    this.updateNameTag('robots', robots);
-    this.updateNameTag('author', this.siteName);
-
-    // Keywords
-    const keywordContent = this.formatKeywords(keywords);
-
-    if (keywordContent) {
-      this.updateNameTag('keywords', keywordContent);
-    } else {
-      this.meta.removeTag("name='keywords'");
-    }
-
-    // Open Graph metadata
-    this.updatePropertyTag('og:title', pageTitle);
-    this.updatePropertyTag('og:description', description);
-    this.updatePropertyTag('og:url', canonicalUrl);
-    this.updatePropertyTag('og:type', 'website');
-    this.updatePropertyTag('og:site_name', this.siteName);
-    this.updatePropertyTag('og:image', absoluteImageUrl);
-    this.updatePropertyTag('og:image:alt', pageTitle);
-
-    // Twitter Card metadata
-    this.updateNameTag('twitter:card', 'summary_large_image');
-    this.updateNameTag('twitter:title', pageTitle);
-    this.updateNameTag('twitter:description', description);
-    this.updateNameTag('twitter:image', absoluteImageUrl);
-
-    // Canonical URL
-    // Canonical URL
-if (canonicalUrl) {
-
-  this.setCanonicalURL(canonicalUrl);
-
-  // Generate alternate language versions.
-  this.setHreflangAlternates(canonicalUrl);
-}
+  if (keywords) {
+    this.meta.updateTag({
+      name: 'keywords',
+      content: keywords
+    });
+  } else {
+    this.meta.removeTag('name="keywords"');
   }
 
-  /**
-   * Set or update the canonical link.
-   * DOCUMENT is provided by Angular and works during SSR.
-   */
-  setCanonicalURL(url: string): void {
-    if (!url?.trim()) {
-      return;
+  const currentUrl = url || this.getCurrentUrl();
+  const image = imageUrl || this.defaultImage;
+
+  this.meta.updateTag({
+    property: 'og:title',
+    content: titleText
+  });
+
+  this.meta.updateTag({
+    property: 'og:description',
+    content: descriptionText
+  });
+
+  this.meta.updateTag({
+    property: 'og:image',
+    content: image
+  });
+
+  this.meta.updateTag({
+    property: 'og:url',
+    content: currentUrl
+  });
+
+  this.meta.updateTag({
+    name: 'twitter:card',
+    content: 'summary_large_image'
+  });
+
+  this.meta.updateTag({
+    name: 'twitter:title',
+    content: titleText
+  });
+
+  this.meta.updateTag({
+    name: 'twitter:description',
+    content: descriptionText
+  });
+
+  this.meta.updateTag({
+    name: 'twitter:image',
+    content: image
+  });
+
+  if (url) {
+    this.setCanonicalURL(url);
+  }
+}
+
+getCurrentUrl(): string {
+  const currentUrl = this.router.url.split('?')[0].split('#')[0];
+
+  return `${this.origin}${currentUrl}`;
+}
+
+  private updateSeo(url: string): void {
+
+    const routeInfo = this.getRouteInfo(url);
+
+    if (!routeInfo) return;
+
+    const language = routeInfo.language;
+    const page = routeInfo.page;
+
+    const keys = [
+      `${page.translationPrefix}.TITLE`,
+      `${page.translationPrefix}.DESCRIPTION`,
+      `${page.translationPrefix}.KEYWORDS`,
+      `${page.translationPrefix}.PAGE_NAME`,
+      `${page.translationPrefix}.PAGE_DESCRIPTION`
+    ];
+
+    this.translate.use(language)
+      .pipe(
+        switchMap(() => this.translate.get(keys))
+      )
+      .subscribe(translations => {
+
+        const pageTitle =
+          translations[`${page.translationPrefix}.TITLE`] ||
+          this.siteName;
+
+        const description =
+          translations[`${page.translationPrefix}.DESCRIPTION`] || '';
+
+        const keywords =
+          translations[`${page.translationPrefix}.KEYWORDS`] || '';
+
+        const canonicalUrl = this.buildCanonicalUrl(
+          language,
+          page.canonicalPath
+        );
+
+        this.updateDocumentLanguage(language);
+
+        this.title.setTitle(pageTitle);
+
+        this.updateNameTag('description', description);
+        this.updateNameTag('robots', 'index, follow');
+        this.updateNameTag('author', this.siteName);
+
+        if (keywords) {
+          this.updateNameTag('keywords', keywords);
+        } else {
+          this.meta.removeTag("name='keywords'");
+        }
+
+        // Open Graph
+        this.updatePropertyTag('og:title', pageTitle);
+        this.updatePropertyTag('og:description', description);
+        this.updatePropertyTag('og:url', canonicalUrl);
+        this.updatePropertyTag('og:type', 'website');
+        this.updatePropertyTag('og:site_name', this.siteName);
+        this.updatePropertyTag('og:image', this.defaultImage);
+        this.updatePropertyTag('og:image:alt', pageTitle);
+        this.updatePropertyTag('og:locale', this.getOgLocale(language));
+
+        // Twitter
+        this.updateNameTag('twitter:card', 'summary_large_image');
+        this.updateNameTag('twitter:title', pageTitle);
+        this.updateNameTag('twitter:description', description);
+        this.updateNameTag('twitter:image', this.defaultImage);
+
+        this.setCanonicalURL(canonicalUrl);
+
+        this.setHreflangAlternates(page.canonicalPath);
+      });
+  }
+
+  private getRouteInfo(url: string): {
+    language: SupportedLanguage;
+    page: SeoPage;
+  } | null {
+
+    const pathname = url.split('?')[0].split('#')[0];
+
+    const segments = pathname
+      .split('/')
+      .filter(Boolean);
+
+    const supportedCodes = this.languages.map(x => x.code);
+
+    let language: SupportedLanguage = 'en';
+
+    if (
+      segments.length &&
+      supportedCodes.includes(segments[0] as SupportedLanguage)
+    ) {
+      language = segments.shift() as SupportedLanguage;
     }
 
-    const canonicalUrl = this.getAbsoluteUrl(url);
+    const path = segments.length
+      ? '/' + segments.join('/')
+      : '';
 
-    if (!canonicalUrl) {
-      return;
+    // Homepage and calculator alias.
+    if (path === '' || path === '/miscarriage-calculator') {
+      return {
+        language,
+        page: {
+          key: 'HOME',
+          translationPrefix: 'SEO.HOME',
+          canonicalPath: ''
+        }
+      };
     }
+
+    const pages: Record<string, SeoPage> = {
+
+      '/blogs': {
+        key: 'BLOGS',
+        translationPrefix: 'BLOGS_PAGE.SEO',
+        canonicalPath: '/blogs'
+      },
+
+      '/blogs/how-does-a-miscarriage-risk-calculator-work': {
+        key: 'BLOG_ARTICLE',
+        translationPrefix: 'SEO.BLOG_ARTICLE',
+        canonicalPath: '/blogs/how-does-a-miscarriage-risk-calculator-work'
+      },
+      '/blogs/miscarriage-risk-calculator-understanding-your-pregnancy': {
+        key: 'BLOG_MISCARRIAGE',
+        translationPrefix: 'SEO.BLOG_MISCARRIAGE',
+        canonicalPath: '/blogs/miscarriage-risk-calculator-understanding-your-pregnancy'
+      },
+      '/aboutus': {
+        key: 'ABOUT',
+        translationPrefix: 'SEO.ABOUT',
+        canonicalPath: '/aboutus'
+      },
+
+      '/contactus': {
+        key: 'CONTACT',
+        translationPrefix: 'SEO.CONTACT',
+        canonicalPath: '/contactus'
+      },
+
+      '/faqs': {
+        key: 'FAQS',
+        translationPrefix: 'SEO.FAQS',
+        canonicalPath: '/faqs'
+      },
+
+      '/help': {
+        key: 'HELP',
+        translationPrefix: 'SEO.HELP',
+        canonicalPath: '/help'
+      },
+
+      '/privacy-policy': {
+        key: 'PRIVACY',
+        translationPrefix: 'SEO.PRIVACY',
+        canonicalPath: '/privacy-policy'
+      },
+
+      '/terms': {
+        key: 'TERMS',
+        translationPrefix: 'SEO.TERMS',
+        canonicalPath: '/terms'
+      },
+
+      '/disclaimer': {
+        key: 'DISCLAIMER',
+        translationPrefix: 'SEO.DISCLAIMER',
+        canonicalPath: '/disclaimer'
+      }
+    };
+
+    const page = pages[path];
+
+    return page ? { language, page } : null;
+  }
+
+  private buildCanonicalUrl(
+    language: SupportedLanguage,
+    pagePath: string
+  ): string {
+
+    const localizedPath = language === 'en'
+      ? pagePath
+      : `/${language}${pagePath}`;
+
+    return `${this.siteOrigin}${localizedPath || '/'}`;
+  }
+
+  private updateDocumentLanguage(language: SupportedLanguage): void {
+
+    this.document.documentElement.lang =
+      language === 'zh' ? 'zh-Hans' : language;
+
+    const isRTL = language === 'ur' || language === 'ar';
+
+    this.document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+
+    this.document.body?.classList.toggle('language-urdu', isRTL);
+  }
+
+  private getOgLocale(language: SupportedLanguage): string {
+
+    const locales: Record<SupportedLanguage, string> = {
+      en: 'en_US',
+      hi: 'hi_IN',
+      ur: 'ur_PK',
+      ar: 'ar',
+      es: 'es_ES',
+      zh: 'zh_CN'
+    };
+
+    return locales[language];
+  }
+
+  private setCanonicalURL(url: string): void {
 
     const head = this.document.head;
 
-    if (!head) {
-      return;
-    }
+    if (!head) return;
 
     let link = head.querySelector<HTMLLinkElement>(
       "link[rel='canonical']"
@@ -118,43 +372,52 @@ if (canonicalUrl) {
 
     if (!link) {
       link = this.document.createElement('link');
-      link.setAttribute('rel', 'canonical');
+      link.rel = 'canonical';
       head.appendChild(link);
     }
 
-    link.setAttribute('href', canonicalUrl);
+    link.href = url;
   }
 
-  /**
-   * Format keyword input.
-   */
-  private formatKeywords(
-    keywords?: string | string[] | { keyword: string }[]
-  ): string {
+  private setHreflangAlternates(pagePath: string): void {
 
-    if (!keywords) {
-      return '';
+    const head = this.document.head;
+
+    if (!head) return;
+
+    head.querySelectorAll(
+      'link[data-seo-hreflang="true"]'
+    ).forEach(link => link.remove());
+
+    for (const language of this.languages) {
+
+      const localizedPath = language.code === 'en'
+        ? pagePath
+        : `/${language.code}${pagePath}`;
+
+      const link = this.document.createElement('link');
+
+      link.rel = 'alternate';
+      link.hreflang = language.hreflang;
+      link.href = `${this.siteOrigin}${localizedPath || '/'}`;
+
+      link.setAttribute('data-seo-hreflang', 'true');
+
+      head.appendChild(link);
     }
 
-    if (typeof keywords === 'string') {
-      return keywords.trim();
-    }
+    // English is the default version. Do not add /en.
+    const defaultLink = this.document.createElement('link');
 
-    return keywords
-      .map(item => {
-        if (typeof item === 'string') {
-          return item.trim();
-        }
+    defaultLink.rel = 'alternate';
+    defaultLink.hreflang = 'x-default';
+    defaultLink.href = `${this.siteOrigin}${pagePath || '/'}`;
 
-        return item?.keyword?.trim() || '';
-      })
-      .filter(Boolean)
-      .join(', ');
+    defaultLink.setAttribute('data-seo-hreflang', 'true');
+
+    head.appendChild(defaultLink);
   }
 
-  /**
-   * Add or update standard name-based metadata.
-   */
   private updateNameTag(name: string, content: string): void {
     this.meta.updateTag(
       { name, content },
@@ -162,9 +425,6 @@ if (canonicalUrl) {
     );
   }
 
-  /**
-   * Add or update property-based metadata.
-   */
   private updatePropertyTag(
     property: string,
     content: string
@@ -176,88 +436,19 @@ if (canonicalUrl) {
   }
 
   /**
-   * Get the current page URL without query parameters or fragments.
-   *
-   * Browser: use the current browser URL.
-   * SSR: use Angular's injected DOCUMENT.
-   */
-  private getCurrentUrl(): string {
-
-    let currentUrl = '';
-
-    if (this.isBrowser) {
-      currentUrl =
-        this.document.location?.href || this.siteOrigin;
-    } else {
-      currentUrl =
-        this.document.location?.href || this.siteOrigin;
-    }
-
-    try {
-      const parsedUrl = new URL(currentUrl, this.siteOrigin);
-
-      return `${parsedUrl.origin}${parsedUrl.pathname}`;
-    } catch {
-      return this.siteOrigin;
-    }
-  }
-
-  /**
-   * Convert relative URLs to absolute URLs.
-   * Uses a fixed site origin as a safe fallback during SSR.
-   */
-  private getAbsoluteUrl(url: string): string {
-
-    if (!url?.trim()) {
-      return '';
-    }
-
-    try {
-      const baseUrl = this.getBaseUrl();
-
-      const parsedUrl = new URL(url, baseUrl);
-
-      // Prevent accidental canonical URLs pointing to an
-      // unexpected host when a relative path is supplied.
-      return parsedUrl.href;
-    } catch {
-      return url;
-    }
-  }
-
-  /**
-   * Get the base URL without accessing the global window.
-   */
-  private getBaseUrl(): string {
-
-    if (this.document.location?.origin) {
-      return this.document.location.origin;
-    }
-
-    return this.siteOrigin;
-  }
-
-  /**
-   * Add or update JSON-LD structured data.
-   * Uses injected DOCUMENT instead of the global document.
+   * Retain this method for page-specific JSON-LD schemas.
    */
   setSchema(schema: object): void {
 
-    if (!schema || typeof schema !== 'object') {
-      return;
-    }
+    if (!schema || typeof schema !== 'object') return;
 
     const head = this.document.head;
 
-    if (!head) {
-      return;
-    }
+    if (!head) return;
 
-    const existingScripts = head.querySelectorAll(
+    head.querySelectorAll(
       'script[type="application/ld+json"][data-seo-schema]'
-    );
-
-    existingScripts.forEach(script => script.remove());
+    ).forEach(script => script.remove());
 
     const script = this.document.createElement('script');
 
@@ -268,101 +459,7 @@ if (canonicalUrl) {
       script.textContent = JSON.stringify(schema);
       head.appendChild(script);
     } catch (error) {
-      // Avoid breaking page rendering if serialization fails.
       console.error('Unable to generate SEO schema:', error);
     }
   }
-
-
-
-
-private readonly seoLanguages = [
-  { code: 'en', hreflang: 'en' },
-  { code: 'hi', hreflang: 'hi' },
-  { code: 'ur', hreflang: 'ur' },
-  { code: 'ar', hreflang: 'ar' },
-  { code: 'es', hreflang: 'es' },
-  { code: 'zh', hreflang: 'zh-Hans' }
-];
-
-/**
- * Generate alternate language URLs for the current page.
- */
-private setHreflangAlternates(canonicalUrl: string): void {
-
-  const head = this.document.head;
-
-  if (!head || !canonicalUrl) {
-    return;
-  }
-
-  let parsedUrl: URL;
-
-  try {
-    parsedUrl = new URL(canonicalUrl);
-  } catch {
-    return;
-  }
-
-  const segments = parsedUrl.pathname
-    .split('/')
-    .filter(Boolean);
-
-  // Remove existing language prefix.
-  const supportedCodes = this.seoLanguages.map(
-    language => language.code
-  );
-
-  if (
-    segments.length > 0 &&
-    supportedCodes.includes(segments[0])
-  ) {
-    segments.shift();
-  }
-
-  const pagePath = segments.length
-    ? '/' + segments.join('/')
-    : '';
-
-  // Remove previously generated hreflang tags.
-  head.querySelectorAll(
-    'link[data-seo-hreflang="true"]'
-  ).forEach(link => link.remove());
-
-  // Generate alternate language URLs.
-  for (const language of this.seoLanguages) {
-
-    const alternateUrl =
-      `${parsedUrl.origin}/${language.code}${pagePath}`;
-
-    const link = this.document.createElement('link');
-
-    link.rel = 'alternate';
-    link.hreflang = language.hreflang;
-    link.href = alternateUrl;
-
-    link.setAttribute(
-      'data-seo-hreflang',
-      'true'
-    );
-
-    head.appendChild(link);
-  }
-
-  // Default language version.
-  const defaultLink = this.document.createElement('link');
-
-  defaultLink.rel = 'alternate';
-  defaultLink.hreflang = 'x-default';
-  defaultLink.href =
-    `${parsedUrl.origin}/en${pagePath}`;
-
-  defaultLink.setAttribute(
-    'data-seo-hreflang',
-    'true'
-  );
-
-  head.appendChild(defaultLink);
-}
-
 }
