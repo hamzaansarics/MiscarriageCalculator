@@ -83,7 +83,7 @@
     },
     "HOW_IT_WORKS": {
       "TITLE": "How Does a Miscarriage Risk Calculator Work?",
-      "P1": "A miscarriage risk calculator generally works by combining information from medical research and statistical models. The exact calculation depends on the methodology used by each tool.",
+      "P1": "A <a style='color:blue; text-docoration:underline' href='https://pregnancycare.online'>miscarriage risk calculator</a> generally works by combining information from medical research and statistical models. The exact calculation depends on the methodology used by each tool.",
       "P2": "A more comprehensive calculator may consider the following information:",
       "AGE": {
         "TITLE": "1. Maternal age",

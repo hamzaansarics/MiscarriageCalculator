@@ -25,8 +25,8 @@ export class MiscarriageRiskCalculatorComponent {
       }
 
       const baseUrl = 'https://pregnancycare.online';
-      const pageUrl = `${baseUrl}/blog/miscarriage-risk-calculator`; // TODO: your real blog slug
-      const imageUrl = `${baseUrl}/uploads/blog/miscarriage-risk-calculator.webp`; // TODO: your hero image
+      const pageUrl = `${baseUrl}/blog/miscarriage-risk-calculator-understanding-your-pregnancy`; // TODO: your real blog slug
+      const imageUrl = `https://pregnancycare.online/uploads/app-images/miscarriage-risk-calculator-understanding-your-pregnancy.webp`; // TODO: your hero image
       const title = 'Miscarriage Risk Calculator: Risk by Week, Age & Ultrasound';
       const description =
         'Learn how a miscarriage risk calculator estimates pregnancy loss risk using maternal age, gestational week, heartbeat, ultrasound findings and pregnancy history.';

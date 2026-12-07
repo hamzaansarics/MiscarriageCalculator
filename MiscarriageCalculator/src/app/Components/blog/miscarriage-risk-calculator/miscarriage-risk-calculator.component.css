@@ -1,15 +1,16 @@
-/* Miscarriage risk article: layout, image and typography fixes */
+
+/* Miscarriage risk article: theme-aware layout, image and typography fixes */
 
 .miscarriage-risk-article {
   box-sizing: border-box;
   width: 100%;
-  max-width: 800px;          /* comfortable reading width */
+  max-width: 800px;
   margin: 0 auto;
   padding: 24px 16px 48px;
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); /* ~17px mobile to ~19px desktop */
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
   line-height: 1.75;
-  color: #2b2b3a;
-  overflow-wrap: anywhere;   /* long words and links never push the page wider */
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
 }
 
 .miscarriage-risk-article *,
@@ -18,7 +19,7 @@
   box-sizing: inherit;
 }
 
-/* ---- Image: stays inside the blog column ---- */
+/* ---- Image ---- */
 .miscarriage-risk-article .blog-figure {
   margin: 28px 0 36px;
   padding: 0;
@@ -26,9 +27,9 @@
 
 .miscarriage-risk-article .blog-figure img {
   display: block;
-  width: 100%;       /* fill the column, never wider */
+  width: 100%;
   max-width: 100%;
-  height: auto;      /* overrides the height="675" attribute, keeps the aspect ratio */
+  height: auto;
   border-radius: 16px;
 }
 
@@ -36,24 +37,27 @@
   margin-top: 12px;
   font-size: 0.9em;
   line-height: 1.5;
-  color: #5f6277;
+  color: var(--color-text-secondary);
   text-align: center;
 }
 
 /* ---- Headings ---- */
 .miscarriage-risk-article h1 {
+  color: var(--color-text-primary);
   font-size: clamp(1.9rem, 1.4rem + 2.2vw, 2.6rem);
   line-height: 1.25;
   margin: 0 0 16px;
 }
 
 .miscarriage-risk-article h2 {
+  color: var(--color-text-primary);
   font-size: clamp(1.5rem, 1.25rem + 1.2vw, 1.95rem);
   line-height: 1.3;
   margin: 2.2em 0 0.6em;
 }
 
 .miscarriage-risk-article h3 {
+  color: var(--color-text-primary);
   font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
   line-height: 1.4;
   margin: 1.6em 0 0.4em;
@@ -66,13 +70,13 @@
 
 .miscarriage-risk-article .blog-intro {
   font-size: 1.1em;
-  color: #3d3f55;
+  color: var(--color-text-secondary);
 }
 
 .miscarriage-risk-article ul,
 .miscarriage-risk-article ol {
   margin: 0 0 1.2em;
-  padding-inline-start: 1.4em;   /* works for LTR and RTL */
+  padding-inline-start: 1.4em;
 }
 
 .miscarriage-risk-article li {
@@ -80,7 +84,7 @@
 }
 
 .miscarriage-risk-article a {
-  color: #c2415d;
+  color: var(--color-primary);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -97,15 +101,17 @@
 /* ---- References and disclaimer ---- */
 .miscarriage-risk-article .blog-references {
   font-size: 0.95em;
+  color: var(--color-text-secondary);
 }
 
 .miscarriage-risk-article .medical-disclaimer {
   margin-top: 2.5em;
   padding: 20px 22px;
-  background: #fdf2f4;
-  border-inline-start: 4px solid #c2415d;   /* flips side automatically in RTL */
+  background: var(--color-highlight-bg);
+  border-inline-start: 4px solid var(--color-primary);
   border-radius: 12px;
   font-size: 0.95em;
+  color: var(--color-text-primary);
 }
 
 .miscarriage-risk-article .medical-disclaimer h2 {
@@ -113,7 +119,7 @@
   font-size: 1.2em;
 }
 
-/* ---- Arabic and Urdu: readable fonts and slightly more line height ---- */
+/* ---- Arabic and Urdu ---- */
 :lang(ar) .miscarriage-risk-article {
   font-family: "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
   line-height: 1.95;
@@ -121,7 +127,7 @@
 
 :lang(ur) .miscarriage-risk-article {
   font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Jameel Noori Nastaleeq", serif;
-  line-height: 2.3;   /* Nastaliq needs extra vertical space */
+  line-height: 2.3;
 }
 
 [dir="rtl"] .miscarriage-risk-article {
@@ -133,6 +139,7 @@
   .miscarriage-risk-article {
     padding: 16px 14px 40px;
   }
+
   .miscarriage-risk-article .blog-figure img {
     border-radius: 12px;
   }
